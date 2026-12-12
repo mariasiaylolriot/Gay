@@ -1,0 +1,72 @@
+// Prueba de humo en modo local: sirve los archivos del repo desde disco y
+// cambia config.js por uno vacío, así nunca escribe en el almacén compartido.
+import { test, expect } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
+const SITIO = 'http://pasaporte.test/';
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin + '/' !== SITIO) return route.abort(); // nada de red real (Telegraph incluido)
+    if (url.pathname === '/config.js') return route.fulfill({ contentType: 'text/javascript', body: 'window.PASAPORTE_CONFIG={};' });
+    const archivo = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    return route.fulfill({ path: RAIZ + archivo });
+  });
+  await page.goto(SITIO);
+});
+
+async function entrar(page, nombre = 'Maria') {
+  await page.getByLabel('Tu nombre').fill(nombre);
+  await page.getByLabel('Código del grupo').fill('crew-test');
+  await page.getByRole('button', { name: 'Guardar' }).click();
+  await expect(page.locator('#dlgYo')).not.toBeVisible();
+}
+
+test('carga el catálogo en modo local', async ({ page }) => {
+  await expect(page.locator('#cuenta')).toHaveText('0/105');
+  await expect(page.locator('.card')).toHaveCount(105);
+  await expect(page.locator('#aviso')).toContainText('Modo local');
+});
+
+test('no deja guardar sin nombre ni código', async ({ page }) => {
+  await page.getByRole('button', { name: 'Guardar' }).click();
+  await expect(page.locator('#dlgYo')).toBeVisible();
+});
+
+test('sellar y quitar el sello', async ({ page }) => {
+  await entrar(page);
+  const tarjeta = page.locator('#sitio-la-espabila');
+  await tarjeta.getByRole('button', { name: 'Sellar' }).click();
+  await expect(page.locator('#cuenta')).toHaveText('1/105');
+  await expect(tarjeta.locator('.sello')).toContainText('Maria');
+
+  await tarjeta.getByRole('button', { name: 'Quitar mi sello' }).click();
+  await expect(page.locator('#cuenta')).toHaveText('0/105');
+});
+
+test('el sello sigue siendo tuyo aunque cambies las mayúsculas del nombre', async ({ page }) => {
+  await entrar(page, 'Maria');
+  await page.locator('#sitio-la-espabila').getByRole('button', { name: 'Sellar' }).click();
+  await page.getByRole('button', { name: 'Soy…' }).click();
+  await entrar(page, 'maria');
+  await expect(page.locator('#sitio-la-espabila').getByRole('button', { name: 'Quitar mi sello' })).toBeVisible();
+});
+
+test('filtros y buscador', async ({ page }) => {
+  await page.getByRole('button', { name: 'Cancelar' }).click();
+  await page.getByRole('button', { name: /Filtros/ }).click();
+  await page.locator('[data-f="locality"] .chip[data-v="Alboraya"]').click();
+  await expect(page.locator('.card')).toHaveCount(9);
+  await page.locator('#busca').fill('zzz-no-existe');
+  await expect(page.getByText('Ningún sitio con esos filtros.')).toBeVisible();
+});
+
+test('un color malicioso del almacén no llega al CSS', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('pasaporte-sellos-local', JSON.stringify([
+    { group_code: 'crew-test', place_key: 'casa-baina', member_name: 'X', member_color: 'red;background:url(//evil)' },
+  ])));
+  await entrar(page);
+  await expect(page.locator('#sitio-casa-baina .sello')).toHaveAttribute('style', 'color:#7a1f2b');
+});

@@ -12,17 +12,18 @@
   header h1{margin:0;font-size:1.7rem;letter-spacing:.04em}
   header p{margin:6px 0 0;opacity:.9;font-style:italic}
   .ring{width:92px;height:92px;margin:14px auto 4px;border-radius:50%;border:3px solid var(--oro);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.18)}
-  .ring b{font-size:1.35rem}.ring span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+  .ring b{font-size:1.35rem}.ring span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
   .crew{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
   .crew span{padding:3px 10px;border-radius:999px;color:#fff;font-size:.8rem;font-family:system-ui}
   main{max-width:980px;margin:0 auto;padding:16px}
   .barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .barra input[type=search]{flex:1;min-width:180px;padding:11px 14px;border:1px solid #d8c49a;border-radius:999px;background:var(--papel);font-size:1rem}
   button{cursor:pointer;border:1px solid var(--oro);background:var(--vino2);color:var(--crema);padding:10px 16px;border-radius:999px;font-family:system-ui;font-size:.92rem}
-  button.secundario{background:var(--papel);color:var(--vino)}
+  button.secundario,a.boton{background:var(--papel);color:var(--vino)}
+  a.boton{display:inline-block;text-decoration:none;border:1px solid var(--oro);padding:10px 16px;border-radius:999px;font-family:system-ui;font-size:.92rem}
   #filtros{display:none;margin-top:12px;background:var(--papel);border:1px solid #e3d3ae;border-radius:16px;padding:14px}
   #filtros.abierto{display:block}
-  .grupo{margin-bottom:12px}.grupo h3{margin:0 0 8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vino2);font-family:system-ui}
+  .grupo{margin-bottom:12px}.grupo h2{margin:0 0 8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vino2);font-family:system-ui}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
   .chip{padding:7px 13px;border-radius:999px;border:1px solid #d8c49a;background:#fff;font-family:system-ui;font-size:.88rem;cursor:pointer}
   .chip.activo{background:var(--vino2);color:var(--crema);border-color:var(--vino2)}
@@ -34,7 +35,7 @@
   .meta{font-family:system-ui;font-size:.8rem;color:#8a6d3b;text-transform:uppercase;letter-spacing:.08em}
   .nota{margin:8px 0;font-size:.94rem;line-height:1.4}
   .dir{font-family:system-ui;font-size:.85rem;color:#6b5744}
-  .sello{position:absolute;top:78px;right:12px;transform:rotate(-12deg);border:3px double currentColor;border-radius:50%;width:74px;height:74px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:system-ui;font-weight:700;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,250,240,.82);padding:4px}
+  .sello{position:absolute;top:70px;right:12px;transform:rotate(-12deg);border:3px double currentColor;border-radius:50%;width:88px;height:88px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:system-ui;font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,250,240,.82);padding:10px;overflow-wrap:anywhere}
   .sellado-por{font-family:system-ui;font-size:.8rem;margin-top:8px}
   .card .acciones{padding:0 14px 14px;display:flex;gap:8px}
   .aviso{background:#fff3d6;border:1px solid var(--oro);border-radius:14px;padding:12px 14px;font-family:system-ui;font-size:.9rem;margin-bottom:14px}
@@ -63,13 +64,13 @@
     <button class="secundario" id="btnYo">Soy…</button>
   </div>
   <section id="filtros" aria-label="Filtros">
-    <div class="grupo"><h3>Sellado</h3><div class="chips" data-f="sellado">
+    <div class="grupo"><h2>Sellado</h2><div class="chips" data-f="sellado">
       <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="si">Sellados</span><span class="chip" data-v="no">Sin sellar</span>
     </div></div>
-    <div class="grupo"><h3>Pueblo</h3><div class="chips" data-f="locality">
+    <div class="grupo"><h2>Pueblo</h2><div class="chips" data-f="locality">
       <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="Catarroja">Catarroja</span><span class="chip" data-v="Valencia">Valencia</span><span class="chip" data-v="Alboraya">Alboraya</span>
     </div></div>
-    <div class="grupo"><h3>Tipo</h3><div class="chips" data-f="kind">
+    <div class="grupo"><h2>Tipo</h2><div class="chips" data-f="kind">
       <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="Bar">Bar</span><span class="chip" data-v="Restaurante">Restaurante</span><span class="chip" data-v="Orxateria">Orxateria</span><span class="chip" data-v="Bodega">Bodega</span><span class="chip" data-v="Cafetería">Cafetería</span>
     </div></div>
   </section>
@@ -80,8 +81,8 @@
 <dialog id="dlgYo">
   <h2 style="margin-top:0">¿Quién eres?</h2>
   <p style="font-family:system-ui;font-size:.9rem">Sin cuentas ni contraseñas: tu nombre, tu color y el código secreto de vuestro grupo. Todas las que uséis el mismo código veis y ponéis los mismos sellos.</p>
-  <label>Tu nombre</label><input id="inNombre" autocomplete="name" placeholder="Maria">
-  <label>Código del grupo</label><input id="inCodigo" placeholder="el que inventéis entre vosotras">
+  <label for="inNombre">Tu nombre</label><input id="inNombre" required maxlength="30" autocomplete="name" placeholder="Maria">
+  <label for="inCodigo">Código del grupo</label><input id="inCodigo" required placeholder="el que inventéis entre vosotras">
   <label>Tu color de sello</label><div class="colores" id="colores"></div>
   <div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end">
     <button class="secundario" id="btnCancelar">Cancelar</button>
@@ -95,7 +96,7 @@ const CFG = window.PASAPORTE_CONFIG || {};
 const ONLINE = Boolean(CFG.telegraphToken && CFG.telegraphPath);
 const COLORES = ['#7a1f2b','#1f5c4d','#274b8f','#b26a00','#6b2d8f','#a63d63','#33691e','#455a64'];
 let catalogo = [], sellos = [], miembros = [];
-let yo = JSON.parse(localStorage.getItem('pasaporte-yo') || 'null');
+let yo = null; try{ yo = JSON.parse(localStorage.getItem('pasaporte-yo') || 'null'); }catch(e){}
 let filtro = {sellado:'', locality:'', kind:'', q:''};
 let colorElegido = (yo && yo.color) || COLORES[0];
 
@@ -103,6 +104,9 @@ const $ = s => document.querySelector(s);
 function aviso(t){ const a=$('#aviso'); a.hidden=!t; a.textContent=t||''; }
 function esc(t){ return String(t??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function tono(nombre){ let h=0; for(const c of nombre) h=(h*31+c.charCodeAt(0))%360; return `linear-gradient(140deg,hsl(${h},42%,32%),hsl(${(h+40)%360},48%,46%))`; }
+// El color viene del almacén compartido: solo #rrggbb, para que nadie meta CSS en el style.
+function color(c){ return /^#[0-9a-f]{6}$/i.test(c) ? c : COLORES[0]; }
+function mismoNombre(a,b){ return String(a).toLowerCase()===String(b).toLowerCase(); }
 function iniciales(n){ return n.split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase(); }
 
 // Almacén compartido sin registro: el documento JSON vive en una página de
@@ -149,7 +153,7 @@ async function mutarGrupo(fn){
   return grupo;
 }
 function indiceMiembro(grupo, nombre, color){
-  let i = grupo.m.findIndex(m=>m[0].toLowerCase()===nombre.toLowerCase());
+  let i = grupo.m.findIndex(m=>mismoNombre(m[0], nombre));
   if(i<0){ grupo.m.push([nombre, color]); i = grupo.m.length-1; }
   else if(color) grupo.m[i][1] = color;
   return i;
@@ -191,12 +195,12 @@ async function ponerSello(place){
 async function quitarSello(place){
   if(ONLINE){
     await mutarGrupo(g=>{
-      const i = g.m.findIndex(m=>m[0].toLowerCase()===yo.nombre.toLowerCase());
+      const i = g.m.findIndex(m=>mismoNombre(m[0], yo.nombre));
       if(i>=0 && g.s[place.catalogKey])
         g.s[place.catalogKey] = g.s[place.catalogKey].filter(x=>x!==i);
     });
   } else {
-    local.guardar(local.leer().filter(s=>!(s.group_code===yo.codigo&&s.place_key===place.catalogKey&&s.member_name===yo.nombre)));
+    local.guardar(local.leer().filter(s=>!(s.group_code===yo.codigo&&s.place_key===place.catalogKey&&mismoNombre(s.member_name,yo.nombre))));
   }
 }
 async function registrarMiembro(){
@@ -205,11 +209,12 @@ async function registrarMiembro(){
 }
 
 function sellosDe(key){ return sellos.filter(s=>s.place_key===key); }
+function esMio(s){ return yo && mismoNombre(s.member_name, yo.nombre); }
 function pintar(){
   const sellados = new Set(sellos.map(s=>s.place_key));
   $('#cuenta').textContent = sellados.size + '/' + catalogo.length;
   const crew = miembros.length ? miembros : (yo?[{name:yo.nombre,color:yo.color}]:[]);
-  $('#crew').innerHTML = crew.map(m=>`<span style="background:${esc(m.color)}">${esc(m.name)}</span>`).join('');
+  $('#crew').innerHTML = crew.map(m=>`<span style="background:${color(m.color)}">${esc(m.name)}</span>`).join('');
   const q = filtro.q.toLowerCase();
   const lista = catalogo.filter(p=>{
     if(filtro.locality && p.locality!==filtro.locality) return false;
@@ -221,21 +226,21 @@ function pintar(){
   });
   $('#grid').innerHTML = lista.map(p=>{
     const ss = sellosDe(p.catalogKey);
-    const mio = yo && ss.some(s=>s.member_name===yo.nombre);
+    const mio = ss.some(esMio);
     const primero = ss[0];
     return `<article class="card" id="sitio-${esc(p.catalogKey)}">
       <div class="foto" style="background:${tono(p.name)}">${esc(iniciales(p.name))}</div>
-      ${primero?`<div class="sello" style="color:${esc(primero.member_color)}">Sellado<br>${esc(primero.member_name)}</div>`:''}
+      ${primero?`<div class="sello" style="color:${color(primero.member_color)}">Sellado<br>${esc(primero.member_name)}</div>`:''}
       <div class="cuerpo">
         <div class="meta">${esc(p.kind)} · ${esc(p.locality)}${p.zone?' · '+esc(p.zone):''}</div>
         <h2>${esc(p.name)}</h2>
         <p class="nota">${esc(p.notes||'')}</p>
         <div class="dir">${esc(p.address||'')}</div>
-        ${ss.length?`<div class="sellado-por">Sellado por ${ss.map(s=>`<b style="color:${esc(s.member_color)}">${esc(s.member_name)}</b>`).join(', ')}</div>`:''}
+        ${ss.length?`<div class="sellado-por">Sellado por ${ss.map(s=>`<b style="color:${color(s.member_color)}">${esc(s.member_name)}</b>`).join(', ')}</div>`:''}
       </div>
       <div class="acciones">
         <button data-sellar="${esc(p.catalogKey)}">${mio?'Quitar mi sello':'Sellar'}</button>
-        ${p.sourceUrl?`<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener"><button class="secundario" type="button">Fuente</button></a>`:''}
+        ${p.sourceUrl?`<a class="boton secundario" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">Fuente</a>`:''}
       </div>
     </article>`;
   }).join('') || '<p style="font-family:system-ui">Ningún sitio con esos filtros.</p>';
@@ -244,7 +249,7 @@ function pintar(){
     const p = catalogo.find(x=>x.catalogKey===b.dataset.sellar);
     b.disabled = true;
     try{
-      if(sellosDe(p.catalogKey).some(s=>s.member_name===yo.nombre)) await quitarSello(p);
+      if(sellosDe(p.catalogKey).some(esMio)) await quitarSello(p);
       else await ponerSello(p);
       await cargarSellos(); pintar();
     }catch(e){ aviso('No se pudo guardar el sello. Revisa la conexión e inténtalo otra vez.'); b.disabled=false; }
@@ -254,10 +259,10 @@ function pintar(){
 function abrirYo(){
   $('#inNombre').value = yo?.nombre || '';
   $('#inCodigo').value = yo?.codigo || '';
-  $('#colores').innerHTML = COLORES.map(c=>`<button type="button" data-c="${c}" style="background:${c}" class="${c===colorElegido?'activo':''}" aria-label="color"></button>`).join('');
+  $('#colores').innerHTML = COLORES.map((c,i)=>`<button type="button" data-c="${c}" style="background:${c}" class="${c===colorElegido?'activo':''}" aria-label="Color ${i+1}" aria-pressed="${c===colorElegido}"></button>`).join('');
   document.querySelectorAll('#colores button').forEach(b=>b.onclick=()=>{
     colorElegido=b.dataset.c;
-    document.querySelectorAll('#colores button').forEach(x=>x.classList.toggle('activo',x===b));
+    document.querySelectorAll('#colores button').forEach(x=>{ x.classList.toggle('activo',x===b); x.setAttribute('aria-pressed', x===b); });
   });
   $('#dlgYo').showModal();
 }
@@ -265,7 +270,7 @@ $('#btnYo').onclick = abrirYo;
 $('#btnCancelar').onclick = ()=>$('#dlgYo').close();
 $('#btnGuardarYo').onclick = async()=>{
   const nombre = $('#inNombre').value.trim(), codigo = $('#inCodigo').value.trim();
-  if(!nombre || !codigo){ aviso('Pon tu nombre y el código del grupo para sellar juntas.'); return; }
+  if(!nombre || !codigo){ (nombre ? $('#inCodigo') : $('#inNombre')).reportValidity(); return; }
   yo = {nombre, codigo, color:colorElegido};
   localStorage.setItem('pasaporte-yo', JSON.stringify(yo));
   $('#dlgYo').close();
@@ -298,7 +303,8 @@ $('#btnHoy').onclick = ()=>{
 };
 
 (async()=>{
-  catalogo = await (await fetch('catalogo.json')).json();
+  try{ const r = await fetch('catalogo.json'); if(!r.ok) throw new Error(r.status); catalogo = await r.json(); }
+  catch(e){ aviso('No pude cargar el catálogo de sitios. Recarga la página.'); return; }
   if(!ONLINE) aviso('Modo local: los sellos se guardan solo en este móvil.');
   try{ await cargarSellos(); }catch(e){ aviso('No pude cargar los sellos compartidos; revisa la conexión.'); }
   pintar();
