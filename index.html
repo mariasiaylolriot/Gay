@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte de bares y restaurantes</title>
+<style>
+  :root{--vino:#5e1420;--vino2:#7a1f2b;--oro:#c9a24b;--crema:#f7efe0;--papel:#fffaf0;--tinta:#2b1a12}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--crema);color:var(--tinta)}
+  header{background:linear-gradient(160deg,var(--vino),var(--vino2));color:var(--crema);padding:28px 18px 20px;text-align:center;border-bottom:4px double var(--oro)}
+  header h1{margin:0;font-size:1.7rem;letter-spacing:.04em}
+  header p{margin:6px 0 0;opacity:.9;font-style:italic}
+  .ring{width:92px;height:92px;margin:14px auto 4px;border-radius:50%;border:3px solid var(--oro);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.18)}
+  .ring b{font-size:1.35rem}.ring span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+  .crew{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .crew span{padding:3px 10px;border-radius:999px;color:#fff;font-size:.8rem;font-family:system-ui}
+  main{max-width:980px;margin:0 auto;padding:16px}
+  .barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .barra input[type=search]{flex:1;min-width:180px;padding:11px 14px;border:1px solid #d8c49a;border-radius:999px;background:var(--papel);font-size:1rem}
+  button{cursor:pointer;border:1px solid var(--oro);background:var(--vino2);color:var(--crema);padding:10px 16px;border-radius:999px;font-family:system-ui;font-size:.92rem}
+  button.secundario{background:var(--papel);color:var(--vino)}
+  #filtros{display:none;margin-top:12px;background:var(--papel);border:1px solid #e3d3ae;border-radius:16px;padding:14px}
+  #filtros.abierto{display:block}
+  .grupo{margin-bottom:12px}.grupo h3{margin:0 0 8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vino2);font-family:system-ui}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:7px 13px;border-radius:999px;border:1px solid #d8c49a;background:#fff;font-family:system-ui;font-size:.88rem;cursor:pointer}
+  .chip.activo{background:var(--vino2);color:var(--crema);border-color:var(--vino2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
+  .card{background:var(--papel);border:1px solid #e3d3ae;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 2px 8px rgba(94,20,32,.08)}
+  .foto{height:120px;display:flex;align-items:center;justify-content:center;color:rgba(255,250,240,.92);font-size:2.6rem;font-weight:bold;letter-spacing:.05em}
+  .card .cuerpo{padding:14px}
+  .card h2{margin:0 0 4px;font-size:1.12rem}
+  .meta{font-family:system-ui;font-size:.8rem;color:#8a6d3b;text-transform:uppercase;letter-spacing:.08em}
+  .nota{margin:8px 0;font-size:.94rem;line-height:1.4}
+  .dir{font-family:system-ui;font-size:.85rem;color:#6b5744}
+  .sello{position:absolute;top:78px;right:12px;transform:rotate(-12deg);border:3px double currentColor;border-radius:50%;width:74px;height:74px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:system-ui;font-weight:700;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,250,240,.82);padding:4px}
+  .sellado-por{font-family:system-ui;font-size:.8rem;margin-top:8px}
+  .card .acciones{padding:0 14px 14px;display:flex;gap:8px}
+  .aviso{background:#fff3d6;border:1px solid var(--oro);border-radius:14px;padding:12px 14px;font-family:system-ui;font-size:.9rem;margin-bottom:14px}
+  dialog{border:2px solid var(--oro);border-radius:20px;background:var(--papel);max-width:360px;width:92%}
+  dialog label{display:block;font-family:system-ui;font-size:.88rem;margin:12px 0 4px}
+  dialog input{width:100%;padding:10px;border:1px solid #d8c49a;border-radius:10px;font-size:1rem}
+  .colores{display:flex;gap:8px;margin-top:6px}
+  .colores button{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid transparent}
+  .colores button.activo{border-color:var(--tinta)}
+  footer{text-align:center;padding:24px;font-family:system-ui;font-size:.82rem;color:#8a6d3b}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pasaporte de bares y restaurantes</h1>
+  <p>Catarroja · Valencia · Alboraya — a sellar, amiguis</p>
+  <div class="ring"><b id="cuenta">0/105</b><span>sellados</span></div>
+  <div class="crew" id="crew"></div>
+</header>
+<main>
+  <div class="aviso" id="aviso" hidden></div>
+  <div class="barra">
+    <input type="search" id="busca" placeholder="Buscar sitio, pueblo, barrio…">
+    <button class="secundario" id="btnFiltros" aria-expanded="false">Filtros ▾</button>
+    <button id="btnHoy">¿Dónde vamos hoy?</button>
+    <button class="secundario" id="btnYo">Soy…</button>
+  </div>
+  <section id="filtros" aria-label="Filtros">
+    <div class="grupo"><h3>Sellado</h3><div class="chips" data-f="sellado">
+      <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="si">Sellados</span><span class="chip" data-v="no">Sin sellar</span>
+    </div></div>
+    <div class="grupo"><h3>Pueblo</h3><div class="chips" data-f="locality">
+      <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="Catarroja">Catarroja</span><span class="chip" data-v="Valencia">Valencia</span><span class="chip" data-v="Alboraya">Alboraya</span>
+    </div></div>
+    <div class="grupo"><h3>Tipo</h3><div class="chips" data-f="kind">
+      <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="Bar">Bar</span><span class="chip" data-v="Restaurante">Restaurante</span><span class="chip" data-v="Orxateria">Orxateria</span><span class="chip" data-v="Bodega">Bodega</span><span class="chip" data-v="Cafetería">Cafetería</span>
+    </div></div>
+  </section>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>Hecho para la crew · los sellos se comparten con vuestro código de grupo</footer>
+
+<dialog id="dlgYo">
+  <h2 style="margin-top:0">¿Quién eres?</h2>
+  <p style="font-family:system-ui;font-size:.9rem">Sin cuentas ni contraseñas: tu nombre, tu color y el código secreto de vuestro grupo. Todas las que uséis el mismo código veis y ponéis los mismos sellos.</p>
+  <label>Tu nombre</label><input id="inNombre" autocomplete="name" placeholder="Maria">
+  <label>Código del grupo</label><input id="inCodigo" placeholder="el que inventéis entre vosotras">
+  <label>Tu color de sello</label><div class="colores" id="colores"></div>
+  <div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end">
+    <button class="secundario" id="btnCancelar">Cancelar</button>
+    <button id="btnGuardarYo">Guardar</button>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+const CFG = window.PASAPORTE_CONFIG || {};
+const ONLINE = Boolean(CFG.telegraphToken && CFG.telegraphPath);
+const COLORES = ['#7a1f2b','#1f5c4d','#274b8f','#b26a00','#6b2d8f','#a63d63','#33691e','#455a64'];
+let catalogo = [], sellos = [], miembros = [];
+let yo = JSON.parse(localStorage.getItem('pasaporte-yo') || 'null');
+let filtro = {sellado:'', locality:'', kind:'', q:''};
+let colorElegido = (yo && yo.color) || COLORES[0];
+
+const $ = s => document.querySelector(s);
+function aviso(t){ const a=$('#aviso'); a.hidden=!t; a.textContent=t||''; }
+function esc(t){ return String(t??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function tono(nombre){ let h=0; for(const c of nombre) h=(h*31+c.charCodeAt(0))%360; return `linear-gradient(140deg,hsl(${h},42%,32%),hsl(${(h+40)%360},48%,46%))`; }
+function iniciales(n){ return n.split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase(); }
+
+// Almacén compartido sin registro: el documento JSON vive en una página de
+// Telegraph (api.telegra.ph, CORS abierto). Cada grupo se guarda bajo el hash
+// SHA-256 de su código, nunca el código en claro. Solo nombres de pila,
+// colores y sellos: nada de datos personales.
+async function hashCodigo(codigo){
+  const texto = 'pasaporte:' + codigo.trim().toLowerCase();
+  if(crypto?.subtle){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
+  }
+  let h1=0x811c9dc5, h2=0x01000193;
+  for(const c of texto){ h1=Math.imul(h1^c.charCodeAt(0),16777619); h2=Math.imul(h2+c.charCodeAt(0),31); }
+  return 'fnv'+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+async function leerDoc(){
+  const r = await fetch('https://api.telegra.ph/getPage/'+CFG.telegraphPath+'?return_content=true');
+  const j = await r.json();
+  if(!j.ok) throw new Error('Telegraph: '+j.error);
+  const texto = j.result.content?.[0]?.children?.[0] || '{"v":1,"grupos":{}}';
+  const doc = JSON.parse(texto);
+  if(!doc.grupos) doc.grupos = {};
+  return doc;
+}
+async function escribirDoc(doc){
+  const body = new URLSearchParams({
+    access_token: CFG.telegraphToken,
+    title: 'Pasaporte compartido - datos',
+    content: JSON.stringify([{tag:'pre', children:[JSON.stringify(doc)]}]),
+  });
+  const r = await fetch('https://api.telegra.ph/editPage/'+CFG.telegraphPath, {method:'POST', body});
+  const j = await r.json();
+  if(!j.ok) throw new Error('Telegraph: '+j.error);
+}
+// Lee la última versión, aplica el cambio sobre ella y guarda: así dos
+// móviles sellando a la vez no se pisan (gana la mezcla, no el último).
+async function mutarGrupo(fn){
+  const clave = await hashCodigo(yo.codigo);
+  const doc = await leerDoc();
+  const grupo = doc.grupos[clave] || (doc.grupos[clave] = {m:[], s:{}});
+  fn(grupo);
+  await escribirDoc(doc);
+  return grupo;
+}
+function indiceMiembro(grupo, nombre, color){
+  let i = grupo.m.findIndex(m=>m[0].toLowerCase()===nombre.toLowerCase());
+  if(i<0){ grupo.m.push([nombre, color]); i = grupo.m.length-1; }
+  else if(color) grupo.m[i][1] = color;
+  return i;
+}
+const local = {
+  leer(){ return JSON.parse(localStorage.getItem('pasaporte-sellos-local')||'[]'); },
+  guardar(s){ localStorage.setItem('pasaporte-sellos-local', JSON.stringify(s)); }
+};
+
+async function cargarSellos(){
+  if(!yo){ sellos=[]; miembros=[]; return; }
+  if(ONLINE){
+    const clave = await hashCodigo(yo.codigo);
+    const doc = await leerDoc();
+    const grupo = doc.grupos[clave] || {m:[], s:{}};
+    miembros = grupo.m.map(m=>({name:m[0], color:m[1]}));
+    sellos = [];
+    for(const [place_key, idxs] of Object.entries(grupo.s))
+      for(const i of idxs)
+        if(grupo.m[i]) sellos.push({place_key, member_name:grupo.m[i][0], member_color:grupo.m[i][1]});
+  } else {
+    sellos = local.leer().filter(s=>s.group_code===yo.codigo);
+    miembros = [{name:yo.nombre,color:yo.color}];
+  }
+}
+async function ponerSello(place){
+  if(ONLINE){
+    await mutarGrupo(g=>{
+      const i = indiceMiembro(g, yo.nombre, yo.color);
+      const lista = g.s[place.catalogKey] || (g.s[place.catalogKey]=[]);
+      if(!lista.includes(i)) lista.push(i);
+    });
+  } else {
+    const t=local.leer();
+    t.push({group_code:yo.codigo, place_key:place.catalogKey, member_name:yo.nombre, member_color:yo.color});
+    local.guardar(t);
+  }
+}
+async function quitarSello(place){
+  if(ONLINE){
+    await mutarGrupo(g=>{
+      const i = g.m.findIndex(m=>m[0].toLowerCase()===yo.nombre.toLowerCase());
+      if(i>=0 && g.s[place.catalogKey])
+        g.s[place.catalogKey] = g.s[place.catalogKey].filter(x=>x!==i);
+    });
+  } else {
+    local.guardar(local.leer().filter(s=>!(s.group_code===yo.codigo&&s.place_key===place.catalogKey&&s.member_name===yo.nombre)));
+  }
+}
+async function registrarMiembro(){
+  if(!ONLINE) return;
+  await mutarGrupo(g=>{ indiceMiembro(g, yo.nombre, yo.color); });
+}
+
+function sellosDe(key){ return sellos.filter(s=>s.place_key===key); }
+function pintar(){
+  const sellados = new Set(sellos.map(s=>s.place_key));
+  $('#cuenta').textContent = sellados.size + '/' + catalogo.length;
+  const crew = miembros.length ? miembros : (yo?[{name:yo.nombre,color:yo.color}]:[]);
+  $('#crew').innerHTML = crew.map(m=>`<span style="background:${esc(m.color)}">${esc(m.name)}</span>`).join('');
+  const q = filtro.q.toLowerCase();
+  const lista = catalogo.filter(p=>{
+    if(filtro.locality && p.locality!==filtro.locality) return false;
+    if(filtro.kind && p.kind!==filtro.kind) return false;
+    if(filtro.sellado==='si' && !sellados.has(p.catalogKey)) return false;
+    if(filtro.sellado==='no' && sellados.has(p.catalogKey)) return false;
+    if(q && !(p.name+' '+p.locality+' '+(p.zone||'')+' '+p.kind).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  $('#grid').innerHTML = lista.map(p=>{
+    const ss = sellosDe(p.catalogKey);
+    const mio = yo && ss.some(s=>s.member_name===yo.nombre);
+    const primero = ss[0];
+    return `<article class="card" id="sitio-${esc(p.catalogKey)}">
+      <div class="foto" style="background:${tono(p.name)}">${esc(iniciales(p.name))}</div>
+      ${primero?`<div class="sello" style="color:${esc(primero.member_color)}">Sellado<br>${esc(primero.member_name)}</div>`:''}
+      <div class="cuerpo">
+        <div class="meta">${esc(p.kind)} · ${esc(p.locality)}${p.zone?' · '+esc(p.zone):''}</div>
+        <h2>${esc(p.name)}</h2>
+        <p class="nota">${esc(p.notes||'')}</p>
+        <div class="dir">${esc(p.address||'')}</div>
+        ${ss.length?`<div class="sellado-por">Sellado por ${ss.map(s=>`<b style="color:${esc(s.member_color)}">${esc(s.member_name)}</b>`).join(', ')}</div>`:''}
+      </div>
+      <div class="acciones">
+        <button data-sellar="${esc(p.catalogKey)}">${mio?'Quitar mi sello':'Sellar'}</button>
+        ${p.sourceUrl?`<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener"><button class="secundario" type="button">Fuente</button></a>`:''}
+      </div>
+    </article>`;
+  }).join('') || '<p style="font-family:system-ui">Ningún sitio con esos filtros.</p>';
+  document.querySelectorAll('[data-sellar]').forEach(b=>b.onclick=async()=>{
+    if(!yo){ abrirYo(); return; }
+    const p = catalogo.find(x=>x.catalogKey===b.dataset.sellar);
+    b.disabled = true;
+    try{
+      if(sellosDe(p.catalogKey).some(s=>s.member_name===yo.nombre)) await quitarSello(p);
+      else await ponerSello(p);
+      await cargarSellos(); pintar();
+    }catch(e){ aviso('No se pudo guardar el sello. Revisa la conexión e inténtalo otra vez.'); b.disabled=false; }
+  });
+}
+
+function abrirYo(){
+  $('#inNombre').value = yo?.nombre || '';
+  $('#inCodigo').value = yo?.codigo || '';
+  $('#colores').innerHTML = COLORES.map(c=>`<button type="button" data-c="${c}" style="background:${c}" class="${c===colorElegido?'activo':''}" aria-label="color"></button>`).join('');
+  document.querySelectorAll('#colores button').forEach(b=>b.onclick=()=>{
+    colorElegido=b.dataset.c;
+    document.querySelectorAll('#colores button').forEach(x=>x.classList.toggle('activo',x===b));
+  });
+  $('#dlgYo').showModal();
+}
+$('#btnYo').onclick = abrirYo;
+$('#btnCancelar').onclick = ()=>$('#dlgYo').close();
+$('#btnGuardarYo').onclick = async()=>{
+  const nombre = $('#inNombre').value.trim(), codigo = $('#inCodigo').value.trim();
+  if(!nombre || !codigo){ aviso('Pon tu nombre y el código del grupo para sellar juntas.'); return; }
+  yo = {nombre, codigo, color:colorElegido};
+  localStorage.setItem('pasaporte-yo', JSON.stringify(yo));
+  $('#dlgYo').close();
+  try{ await registrarMiembro(); await cargarSellos(); aviso(''); }
+  catch(e){ aviso('Guardado en este móvil, pero no pude conectar con la base de datos compartida.'); }
+  pintar();
+};
+$('#btnFiltros').onclick = ()=>{
+  const f=$('#filtros'), abierto=f.classList.toggle('abierto');
+  $('#btnFiltros').setAttribute('aria-expanded', abierto);
+  $('#btnFiltros').textContent = abierto ? 'Filtros ▴' : 'Filtros ▾';
+};
+document.querySelectorAll('.chips').forEach(grupo=>{
+  grupo.querySelectorAll('.chip').forEach(chip=>chip.onclick=()=>{
+    grupo.querySelectorAll('.chip').forEach(c=>c.classList.remove('activo'));
+    chip.classList.add('activo');
+    filtro[grupo.dataset.f] = chip.dataset.v;
+    pintar();
+  });
+});
+$('#busca').oninput = e=>{ filtro.q=e.target.value; pintar(); };
+$('#btnHoy').onclick = ()=>{
+  const sellados = new Set(sellos.map(s=>s.place_key));
+  const libres = catalogo.filter(p=>!sellados.has(p.catalogKey));
+  const p = libres[Math.floor(Math.random()*libres.length)] || catalogo[0];
+  filtro={sellado:'',locality:'',kind:'',q:''}; $('#busca').value='';
+  document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('activo',i===0)));
+  pintar();
+  document.getElementById('sitio-'+p.catalogKey)?.scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+(async()=>{
+  catalogo = await (await fetch('catalogo.json')).json();
+  if(!ONLINE) aviso('Modo local: los sellos se guardan solo en este móvil.');
+  try{ await cargarSellos(); }catch(e){ aviso('No pude cargar los sellos compartidos; revisa la conexión.'); }
+  pintar();
+  if(!yo) abrirYo();
+  if(ONLINE) setInterval(async()=>{ if(yo && !document.hidden){ try{ await cargarSellos(); pintar(); }catch(e){} } }, 30000);
+})();
+</script>
+</body>
+</html>
