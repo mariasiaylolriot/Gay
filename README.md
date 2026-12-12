@@ -22,5 +22,14 @@ y ponen los mismos sellos.
 4. Para probar en local: `python3 -m http.server` en esta carpeta y
    abrir http://localhost:8000
 
+## Tests
+Cada push y cada pull request los pasa solos (pestaña Actions de GitHub):
+- `npm test` revisa `catalogo.json`: JSON válido, claves únicas y tipo y
+  pueblo con su filtro en la página.
+- `npm run test:e2e` abre la página con Playwright en modo local (no toca
+  los sellos compartidos) y prueba entrar, sellar, quitar el sello y filtrar.
+
+En local, una vez: `npm install` y `npx playwright install chromium`.
+
 Ojo: quien tenga el enlace y el código de grupo puede sellar. Solo
 nombres de pila, colores y sellos, nada personal.
