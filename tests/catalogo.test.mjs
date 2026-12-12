@@ -1,7 +1,7 @@
 // Revisa catalogo.json: lo que más se rompe al editarlo entre varias.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 const leer = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const catalogo = JSON.parse(leer('catalogo.json'));
@@ -56,5 +56,20 @@ test('priceLevel es 1, 2, 3 o null', () => {
 test('sourceUrl, si está, es http(s)', () => {
   for (const p of catalogo) {
     if (p.sourceUrl) assert.match(p.sourceUrl, /^https?:\/\/[^\s]+$/, `${p.catalogKey}: ${p.sourceUrl}`);
+  }
+});
+
+// Fotos: o propias en img/ (que existan) o de Wikimedia Commons con su crédito.
+test('cada foto existe o es de Commons con autor y licencia', () => {
+  for (const p of catalogo.filter(p => p.foto)) {
+    if (p.foto.startsWith('img/')) {
+      assert.ok(existsSync(new URL('../' + p.foto, import.meta.url)), `${p.catalogKey}: no existe ${p.foto}`);
+      assert.ok(p.fotoAutor, `${p.catalogKey}: falta fotoAutor`);
+      continue;
+    }
+    assert.match(p.foto, /^https:\/\/(upload|thumb)\.wikimedia\.org\//, `${p.catalogKey}: foto de origen no permitido`);
+    for (const campo of ['fotoAutor', 'fotoLicencia', 'fotoFuente']) {
+      assert.ok(p[campo], `${p.catalogKey}: falta ${campo}`);
+    }
   }
 });

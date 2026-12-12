@@ -70,3 +70,21 @@ test('un color malicioso del almacén no llega al CSS', async ({ page }) => {
   await entrar(page);
   await expect(page.locator('#sitio-casa-baina .sello')).toHaveAttribute('style', 'color:#7a1f2b');
 });
+
+const PNG_1PX = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+
+test('muestra la foto de Commons con su crédito', async ({ page }) => {
+  await page.route(/wikimedia\.org/, route => route.fulfill({ contentType: 'image/png', body: PNG_1PX }));
+  await page.reload();
+  const foto = page.locator('#sitio-casa-baina .foto');
+  await expect(foto.locator('img')).toHaveAttribute('alt', 'Foto de Casa Baina');
+  await expect(foto.locator('.credito')).toContainText('CC BY-SA');
+});
+
+test('si la foto no carga, quedan las iniciales sin crédito', async ({ page }) => {
+  // En beforeEach toda petición fuera del sitio se aborta, así que la foto falla.
+  const foto = page.locator('#sitio-casa-baina .foto');
+  await expect(foto.locator('img')).toHaveCount(0);
+  await expect(foto.locator('.credito')).toHaveCount(0);
+  await expect(foto).toHaveText('CB');
+});

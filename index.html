@@ -29,11 +29,13 @@
   .chip.activo{background:var(--vino2);color:var(--crema);border-color:var(--vino2)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
   .card{background:var(--papel);border:1px solid #e3d3ae;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 2px 8px rgba(94,20,32,.08)}
-  .foto{height:120px;display:flex;align-items:center;justify-content:center;color:rgba(255,250,240,.92);font-size:2.6rem;font-weight:bold;letter-spacing:.05em}
+  .foto{height:120px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(255,250,240,.92);font-size:2.6rem;font-weight:bold;letter-spacing:.05em}
   .card .cuerpo{padding:14px}
   .card h2{margin:0 0 4px;font-size:1.12rem}
   .meta{font-family:system-ui;font-size:.8rem;color:#8a6d3b;text-transform:uppercase;letter-spacing:.08em}
   .nota{margin:8px 0;font-size:.94rem;line-height:1.4}
+  .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .credito{position:absolute;left:0;right:0;bottom:0;padding:3px 8px;background:rgba(0,0,0,.55);color:#fff;font-family:system-ui;font-size:.7rem;font-weight:normal;letter-spacing:0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dir{font-family:system-ui;font-size:.85rem;color:#6b5744}
   .sello{position:absolute;top:70px;right:12px;transform:rotate(-12deg);border:3px double currentColor;border-radius:50%;width:88px;height:88px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:system-ui;font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,250,240,.82);padding:10px;overflow-wrap:anywhere}
   .sellado-por{font-family:system-ui;font-size:.8rem;margin-top:8px}
@@ -208,6 +210,16 @@ async function registrarMiembro(){
   await mutarGrupo(g=>{ indiceMiembro(g, yo.nombre, yo.color); });
 }
 
+// Si la foto falla al cargar se quita y queda el degradado con las iniciales.
+function fotoHtml(p){
+  if(!p.foto) return '';
+  const credito = [p.fotoAutor, p.fotoLicencia].filter(Boolean).join(' · ');
+  const texto = credito && `Foto: ${esc(credito)}`;
+  return `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.name)}" loading="lazy" onerror="this.nextElementSibling?.remove();this.remove()">`
+    + (!texto ? '' : p.fotoFuente
+      ? `<a class="credito" href="${esc(p.fotoFuente)}" target="_blank" rel="noopener">${texto}</a>`
+      : `<span class="credito">${texto}</span>`);
+}
 function sellosDe(key){ return sellos.filter(s=>s.place_key===key); }
 function esMio(s){ return yo && mismoNombre(s.member_name, yo.nombre); }
 function pintar(){
@@ -229,7 +241,7 @@ function pintar(){
     const mio = ss.some(esMio);
     const primero = ss[0];
     return `<article class="card" id="sitio-${esc(p.catalogKey)}">
-      <div class="foto" style="background:${tono(p.name)}">${esc(iniciales(p.name))}</div>
+      <div class="foto" style="background:${tono(p.name)}">${esc(iniciales(p.name))}${fotoHtml(p)}</div>
       ${primero?`<div class="sello" style="color:${color(primero.member_color)}">Sellado<br>${esc(primero.member_name)}</div>`:''}
       <div class="cuerpo">
         <div class="meta">${esc(p.kind)} · ${esc(p.locality)}${p.zone?' · '+esc(p.zone):''}</div>

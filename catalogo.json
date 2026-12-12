@@ -19,7 +19,11 @@
   "address": "Camí del Port, s/n",
   "notes": "All i pebre y arroces de l'Albufera junto al puerto.",
   "sourceUrl": "https://dondeiracomer.com/comunidad-valenciana/valencia/catarroja/restaurante-casa-baina/",
-  "priceLevel": 2
+  "priceLevel": 2,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Restaurante_Casa_Baina.jpg/500px-Restaurante_Casa_Baina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "StellarD",
+  "fotoLicencia": "CC BY-SA 4.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Restaurante_Casa_Baina.jpg"
  },
  {
   "catalogKey": "la-primitiva",
@@ -415,7 +419,11 @@
   "address": "C/ de Josep Benlliure, 69",
   "notes": "Bodega de 1836: anchoas, salazones y vermut casero entre barricas.",
   "sourceUrl": "https://www.visitvalencia.com/que-hacer-valencia/gastronomia/que-comer-valencia/tapas",
-  "priceLevel": 2
+  "priceLevel": 2,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bodega_Casa_Monta%C3%B1a_1.jpg/500px-Bodega_Casa_Monta%C3%B1a_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "StellarD",
+  "fotoLicencia": "CC BY-SA 4.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Bodega_Casa_Monta%C3%B1a_1.jpg"
  },
  {
   "catalogKey": "bar-ricardo",
@@ -426,7 +434,11 @@
   "address": "C/ del Dr. Zamenhof, 16",
   "notes": "Desde 1947: tellinas, ensaladilla y bravas en la terraza de siempre.",
   "sourceUrl": "https://www.guiarepsol.com/es/comer/de-tapeo/bares-de-siempre-en-valencia/",
-  "priceLevel": 1
+  "priceLevel": 1,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Bar_Ricardo.jpg/500px-Bar_Ricardo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "StellarD",
+  "fotoLicencia": "CC BY-SA 4.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Bar_Ricardo.jpg"
  },
  {
   "catalogKey": "la-pilareta",
@@ -437,7 +449,11 @@
   "address": "C/ del Moro Zeit, 13",
   "notes": "Bar alicatado de 1917: clóchinas en temporada y vermut en la barra.",
   "sourceUrl": "https://planvalencia.com/los-bares-mas-antiguos-de-valencia/",
-  "priceLevel": 1
+  "priceLevel": 1,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/483_La_Pilareta%2C_bar_de_cl%C3%B2txines%2C_c._Moro_Zeid_-_c._Conquesta_%28Val%C3%A8ncia%29.jpg/500px-483_La_Pilareta%2C_bar_de_cl%C3%B2txines%2C_c._Moro_Zeid_-_c._Conquesta_%28Val%C3%A8ncia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "Enric",
+  "fotoLicencia": "CC BY-SA 4.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:483_La_Pilareta,_bar_de_cl%C3%B2txines,_c._Moro_Zeid_-_c._Conquesta_(Val%C3%A8ncia).jpg"
  },
  {
   "catalogKey": "tasca-angel",
@@ -448,7 +464,11 @@
   "address": "",
   "notes": "Junto al Mercado Central: sepia a la plancha y boquerones desde hace más de 75 años.",
   "sourceUrl": "https://planvalencia.com/los-bares-mas-antiguos-de-valencia/",
-  "priceLevel": 1
+  "priceLevel": 1,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tasca_Angel_Exterior.jpg/500px-Tasca_Angel_Exterior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "netwalkerz (Flickr)",
+  "fotoLicencia": "CC BY 2.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Tasca_Angel_Exterior.jpg"
  },
  {
   "catalogKey": "bodega-la-peseta",
@@ -470,7 +490,11 @@
   "address": "",
   "notes": "Bocadillos enormes del Cabanyal: el esmorzaret como comida completa.",
   "sourceUrl": "https://www.rguide.co/es/ciudad/valencia/comida/esmorzaret-horchata-bocadillos-mercados",
-  "priceLevel": 1
+  "priceLevel": 1,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/La_Pascuala%2C_Valencia%2C_Spain_%2828636538137%29.jpg/500px-La_Pascuala%2C_Valencia%2C_Spain_%2828636538137%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "jgbarah",
+  "fotoLicencia": "CC BY-SA 2.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:La_Pascuala,_Valencia,_Spain_(28636538137).jpg"
  },
  {
   "catalogKey": "central-bar",
@@ -481,7 +505,11 @@
   "address": "Plaça de la Ciutat de Bruges, s/n",
   "notes": "La barra de Ricard Camarena dentro del Mercado Central: producto de los puestos de al lado.",
   "sourceUrl": "https://disexval.es/bares-almuerzo-valencia/",
-  "priceLevel": 2
+  "priceLevel": 2,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Central_Bar_3.jpg/500px-Central_Bar_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "33056063@N08 (Flickr)",
+  "fotoLicencia": "CC BY-SA 2.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Central_Bar_3.jpg"
  },
  {
   "catalogKey": "bar-cremaet",
@@ -514,7 +542,11 @@
   "address": "Av. Neptuno, 6",
   "notes": "El clásico del paseo marítimo desde 1898: la paella Pepica, con el marisco ya pelado.",
   "sourceUrl": "https://lapepica.com/reserva/",
-  "priceLevel": 2
+  "priceLevel": 2,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/La_Pepica_Valencia.jpg/500px-La_Pepica_Valencia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "kentwang (Flickr)",
+  "fotoLicencia": "CC BY-SA 2.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:La_Pepica_Valencia.jpg"
  },
  {
   "catalogKey": "la-salita",
@@ -525,7 +557,11 @@
   "address": "C/ de Pere Tercer el Gran, 11",
   "notes": "Estrella Michelin de Begoña Rodrigo en una casa de Ruzafa. Para un capricho.",
   "sourceUrl": "https://www.visitvalencia.com/que-hacer-valencia/gastronomia/restaurantes-valencia",
-  "priceLevel": 3
+  "priceLevel": 3,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Restaurante_La_Salita_1.jpg/500px-Restaurante_La_Salita_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "mediaflema (Flickr)",
+  "fotoLicencia": "CC BY 2.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Restaurante_La_Salita_1.jpg"
  },
  {
   "catalogKey": "riff",
@@ -536,7 +572,11 @@
   "address": "C/ del Comte d'Altea, 18",
   "notes": "Estrella Michelin y 2 Soles Repsol: cocina de autor en el Ensanche.",
   "sourceUrl": "https://www.thefork.com/restaurants/valencia-c572981",
-  "priceLevel": 3
+  "priceLevel": 3,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Restaurante_RiFF.jpg/500px-Restaurante_RiFF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "berndhknoeller (Flickr)",
+  "fotoLicencia": "CC BY-SA 2.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Restaurante_RiFF.jpg"
  },
  {
   "catalogKey": "fierro",
@@ -580,7 +620,11 @@
   "address": "",
   "notes": "La cocina valenciana creativa de Ricard Camarena en versión bistró.",
   "sourceUrl": "https://www.valencia-trip.com/es/guias/mejores-restaurantes-valencia/",
-  "priceLevel": 2
+  "priceLevel": 2,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Canalla_Bistro_1.jpg/500px-Canalla_Bistro_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "mediaflema (Flickr)",
+  "fotoLicencia": "CC BY 2.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Canalla_Bistro_1.jpg"
  },
  {
   "catalogKey": "la-finestra",
@@ -965,7 +1009,11 @@
   "address": "Plaça de Santa Catalina, 6",
   "notes": "La de toda la vida en el centro histórico: horchata, chocolate y buñuelos.",
   "sourceUrl": "https://www.lostinvalencia.com/mejores-horchaterias-valencia-2026.html",
-  "priceLevel": 1
+  "priceLevel": 1,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Horchater%C3%ADa_de_Santa_Catalina.jpg/500px-Horchater%C3%ADa_de_Santa_Catalina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "Mentxuwiki",
+  "fotoLicencia": "CC BY-SA 4.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Horchater%C3%ADa_de_Santa_Catalina.jpg"
  },
  {
   "catalogKey": "casa-orxata",
@@ -1064,7 +1112,11 @@
   "address": "Av. de la Horchata, 41",
   "notes": "La emblemática desde 1949: horchata natural y fartons de su obrador.",
   "sourceUrl": "http://www.horchateria-daniel.es/",
-  "priceLevel": 1
+  "priceLevel": 1,
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Horchater%C3%ADa_Daniel.jpg/500px-Horchater%C3%ADa_Daniel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "JaGa9480",
+  "fotoLicencia": "CC BY-SA 4.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Horchater%C3%ADa_Daniel.jpg"
  },
  {
   "catalogKey": "panach",
