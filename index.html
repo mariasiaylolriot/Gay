@@ -117,13 +117,10 @@ function iniciales(n){ return n.split(/\s+/).filter(Boolean).slice(0,2).map(p=>p
 // colores y sellos: nada de datos personales.
 async function hashCodigo(codigo){
   const texto = 'pasaporte:' + codigo.trim().toLowerCase();
-  if(crypto?.subtle){
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
-    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
-  }
-  let h1=0x811c9dc5, h2=0x01000193;
-  for(const c of texto){ h1=Math.imul(h1^c.charCodeAt(0),16777619); h2=Math.imul(h2+c.charCodeAt(0),31); }
-  return 'fnv'+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+  // Sin https no hay crypto.subtle; otro hash llevaría el mismo código a otro grupo.
+  if(!crypto?.subtle) throw new Error('Hace falta https');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
 }
 async function leerDoc(){
   const r = await fetch('https://api.telegra.ph/getPage/'+CFG.telegraphPath+'?return_content=true');
@@ -144,8 +141,9 @@ async function escribirDoc(doc){
   const j = await r.json();
   if(!j.ok) throw new Error('Telegraph: '+j.error);
 }
-// Lee la última versión, aplica el cambio sobre ella y guarda: así dos
-// móviles sellando a la vez no se pisan (gana la mezcla, no el último).
+// Lee la última versión, aplica el cambio sobre ella y guarda. Reduce los
+// choques pero no los evita: si dos móviles escriben en el mismo segundo,
+// gana el último y el otro sello se pierde (Telegraph no tiene transacciones).
 async function mutarGrupo(fn){
   const clave = await hashCodigo(yo.codigo);
   const doc = await leerDoc();
@@ -165,11 +163,16 @@ const local = {
   guardar(s){ localStorage.setItem('pasaporte-sellos-local', JSON.stringify(s)); }
 };
 
+// Cada carga lleva un número: si termina después de otra más nueva (la
+// recarga de 30 s frente a la de tras sellar), se descarta y no pisa el estado.
+let cargaActual = 0;
 async function cargarSellos(){
+  const carga = ++cargaActual;
   if(!yo){ sellos=[]; miembros=[]; return; }
   if(ONLINE){
     const clave = await hashCodigo(yo.codigo);
     const doc = await leerDoc();
+    if(carga !== cargaActual) return;
     const grupo = doc.grupos[clave] || {m:[], s:{}};
     miembros = grupo.m.map(m=>({name:m[0], color:m[1]}));
     sellos = [];
@@ -318,6 +321,7 @@ $('#btnHoy').onclick = ()=>{
   try{ const r = await fetch('catalogo.json'); if(!r.ok) throw new Error(r.status); catalogo = await r.json(); }
   catch(e){ aviso('No pude cargar el catálogo de sitios. Recarga la página.'); return; }
   if(!ONLINE) aviso('Modo local: los sellos se guardan solo en este móvil.');
+  if(ONLINE && !crypto?.subtle){ aviso('Abre la web con https:// para ver los sellos compartidos.'); pintar(); return; }
   try{ await cargarSellos(); }catch(e){ aviso('No pude cargar los sellos compartidos; revisa la conexión.'); }
   pintar();
   if(!yo) abrirYo();
