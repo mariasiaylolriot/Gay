@@ -30,6 +30,11 @@ test('carga el catálogo en modo local', async ({ page }) => {
   await expect(page.locator('#aviso')).toContainText('Modo local');
 });
 
+test('el aviso de modo local sigue tras entrar', async ({ page }) => {
+  await entrar(page);
+  await expect(page.locator('#aviso')).toContainText('Modo local');
+});
+
 test('no deja guardar sin nombre ni código', async ({ page }) => {
   await page.getByRole('button', { name: 'Guardar' }).click();
   await expect(page.locator('#dlgYo')).toBeVisible();
