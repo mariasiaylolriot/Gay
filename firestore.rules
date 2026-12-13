@@ -1,0 +1,19 @@
+rules_version = '2';
+// Sin cuentas: quien sabe el código del grupo conoce su hash y puede leer y
+// escribir ese documento. Nadie puede listar los grupos ni borrarlos, y una
+// escritura no puede quitar miembros (los sellos sí, es "Quitar mi sello").
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function valido(d) {
+      return d.keys().hasOnly(['m', 's'])
+        && d.get('m', {}) is map && d.get('m', {}).size() <= 50
+        && d.get('s', {}) is map && d.get('s', {}).size() <= 300;
+    }
+    match /grupos/{id} {
+      allow get: if id.matches('^[0-9a-f]{32}$');
+      allow create: if id.matches('^[0-9a-f]{32}$') && valido(request.resource.data);
+      allow update: if valido(request.resource.data)
+        && request.resource.data.get('m', {}).keys().hasAll(resource.data.get('m', {}).keys());
+    }
+  }
+}
