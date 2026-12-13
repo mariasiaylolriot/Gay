@@ -29,6 +29,9 @@ y ponen los mismos sellos.
 Cada push y cada pull request los pasa solos (pestaña Actions de GitHub):
 - `npm test` revisa `catalogo.json`: JSON válido, claves únicas y tipo y
   pueblo con su filtro en la página.
+- `npm run test:reglas` prueba `firestore.rules` en el emulador de Firebase
+  (necesita Java): leer por hash, no listar, no borrar, no quitar miembros…
+  Nunca toca la base real.
 - `npm run test:e2e` abre la página con Playwright en modo local (no toca
   los sellos compartidos) y prueba entrar, sellar, quitar el sello y filtrar.
 

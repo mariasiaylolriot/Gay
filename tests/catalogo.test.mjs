@@ -52,10 +52,10 @@ test('priceLevel es 1, 2, 3 o null', () => {
   }
 });
 
-// Evita enlaces javascript: u otros esquemas en el botón "Fuente".
-test('sourceUrl, si está, es http(s)', () => {
-  for (const p of catalogo) {
-    if (p.sourceUrl) assert.match(p.sourceUrl, /^https?:\/\/[^\s]+$/, `${p.catalogKey}: ${p.sourceUrl}`);
+// Evita enlaces javascript: u otros esquemas en "Fuente" y en el crédito de la foto.
+test('sourceUrl y fotoFuente, si están, son http(s)', () => {
+  for (const p of catalogo) for (const campo of ['sourceUrl', 'fotoFuente']) {
+    if (p[campo]) assert.match(p[campo], /^https?:\/\/[^\s]+$/, `${p.catalogKey}: ${p[campo]}`);
   }
 });
 
