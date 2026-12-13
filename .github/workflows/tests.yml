@@ -10,21 +10,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # versión: packageManager de package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Catálogo
-        run: npm test
+        run: pnpm test
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
       - name: Reglas de Firestore (emulador)
-        run: npm run test:reglas
-      - run: npx playwright install --with-deps chromium
+        run: pnpm run test:reglas
+      - run: pnpm exec playwright install --with-deps chromium
       - name: Prueba de la página (modo local y online con Firestore falso)
-        run: npm run test:e2e
+        run: pnpm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

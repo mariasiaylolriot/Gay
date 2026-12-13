@@ -27,22 +27,25 @@ y ponen los mismos sellos.
 
 ## Tests
 Cada push y cada pull request los pasa solos (pestaña Actions de GitHub):
-- `npm test` revisa `catalogo.json`: JSON válido, claves únicas y tipo y
+- `pnpm test` revisa `catalogo.json`: JSON válido, claves únicas y tipo y
   pueblo con su filtro en la página.
-- `npm run test:reglas` prueba `firestore.rules` en el emulador de Firebase
+- `pnpm run test:reglas` prueba `firestore.rules` en el emulador de Firebase
   (necesita Java): leer por hash, no listar, no borrar, no quitar miembros…
   Nunca toca la base real.
-- `npm run test:e2e` abre la página con Playwright en modo local (no toca
+- `pnpm run test:e2e` abre la página con Playwright en modo local (no toca
   los sellos compartidos) y prueba entrar, sellar, quitar el sello y filtrar.
 
-En local, una vez: `npm install` y `npx playwright install chromium`.
+En local, una vez: instalar pnpm (`npm install -g pnpm`), luego `pnpm install`
+y `pnpm exec playwright install chromium`. pnpm no ejecuta scripts de
+instalación de las dependencias salvo los permitidos en `pnpm-workspace.yaml`
+(ahora ninguno).
 
 ## Sellos compartidos (Firestore)
 Cada grupo es un documento `grupos/{hash}`, donde el hash sale del código
 del grupo. Las reglas dejan leer y escribir un grupo a quien sabe su código,
 pero nadie puede listar los grupos, borrarlos ni quitar miembros.
 Para cambiar las reglas: edita `firestore.rules` y
-`npx firebase-tools deploy --only firestore:rules`.
+`pnpm exec firebase deploy --only firestore:rules`.
 
 Ojo: quien tenga el enlace y el código de grupo puede sellar y quitar sellos
 de ese grupo. Solo nombres de pila, colores y sellos, nada personal.
