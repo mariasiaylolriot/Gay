@@ -95,7 +95,8 @@
 <script src="config.js"></script>
 <script>
 const CFG = window.PASAPORTE_CONFIG || {};
-const ONLINE = Boolean(CFG.telegraphToken && CFG.telegraphPath);
+const ONLINE = Boolean(CFG.firebase?.apiKey);
+const FIREBASE_SDK = '13.5.0';
 const COLORES = ['#7a1f2b','#1f5c4d','#274b8f','#b26a00','#6b2d8f','#a63d63','#33691e','#455a64'];
 let catalogo = [], sellos = [], miembros = [];
 let yo = null; try{ yo = JSON.parse(localStorage.getItem('pasaporte-yo') || 'null'); }catch(e){}
@@ -111,10 +112,11 @@ function color(c){ return /^#[0-9a-f]{6}$/i.test(c) ? c : COLORES[0]; }
 function mismoNombre(a,b){ return String(a).toLowerCase()===String(b).toLowerCase(); }
 function iniciales(n){ return n.split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase(); }
 
-// Almacén compartido sin registro: el documento JSON vive en una página de
-// Telegraph (api.telegra.ph, CORS abierto). Cada grupo se guarda bajo el hash
-// SHA-256 de su código, nunca el código en claro. Solo nombres de pila,
-// colores y sellos: nada de datos personales.
+// Almacén compartido sin registro: Firestore, un documento por grupo en
+// grupos/{hash}, donde hash es el SHA-256 del código (nunca el código en
+// claro). Las reglas dejan leer un grupo por su hash pero no listarlos.
+// Documento: {m:{nombre en minúsculas:{n,c}}, s:{catalogKey:[nombre en minúsculas]}}.
+// Solo nombres de pila, colores y sellos: nada de datos personales.
 async function hashCodigo(codigo){
   const texto = 'pasaporte:' + codigo.trim().toLowerCase();
   // Sin https no hay crypto.subtle; otro hash llevaría el mismo código a otro grupo.
@@ -122,75 +124,64 @@ async function hashCodigo(codigo){
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
 }
-async function leerDoc(){
-  const r = await fetch('https://api.telegra.ph/getPage/'+CFG.telegraphPath+'?return_content=true');
-  const j = await r.json();
-  if(!j.ok) throw new Error('Telegraph: '+j.error);
-  const texto = j.result.content?.[0]?.children?.[0] || '{"v":1,"grupos":{}}';
-  const doc = JSON.parse(texto);
-  if(!doc.grupos) doc.grupos = {};
-  return doc;
+let fs = null, db = null;
+async function refGrupo(){
+  if(!db){
+    const base = 'https://www.gstatic.com/firebasejs/'+FIREBASE_SDK+'/';
+    const app = await import(base+'firebase-app.js');
+    fs = await import(base+'firebase-firestore.js');
+    db = fs.getFirestore(app.initializeApp(CFG.firebase));
+  }
+  return fs.doc(db, 'grupos', await hashCodigo(yo.codigo));
 }
-async function escribirDoc(doc){
-  const body = new URLSearchParams({
-    access_token: CFG.telegraphToken,
-    title: 'Pasaporte compartido - datos',
-    content: JSON.stringify([{tag:'pre', children:[JSON.stringify(doc)]}]),
-  });
-  const r = await fetch('https://api.telegra.ph/editPage/'+CFG.telegraphPath, {method:'POST', body});
-  const j = await r.json();
-  if(!j.ok) throw new Error('Telegraph: '+j.error);
-}
-// Lee la última versión, aplica el cambio sobre ella y guarda. Reduce los
-// choques pero no los evita: si dos móviles escriben en el mismo segundo,
-// gana el último y el otro sello se pierde (Telegraph no tiene transacciones).
-async function mutarGrupo(fn){
-  const clave = await hashCodigo(yo.codigo);
-  const doc = await leerDoc();
-  const grupo = doc.grupos[clave] || (doc.grupos[clave] = {m:[], s:{}});
-  fn(grupo);
-  await escribirDoc(doc);
-  return grupo;
-}
-function indiceMiembro(grupo, nombre, color){
-  let i = grupo.m.findIndex(m=>mismoNombre(m[0], nombre));
-  if(i<0){ grupo.m.push([nombre, color]); i = grupo.m.length-1; }
-  else if(color) grupo.m[i][1] = color;
-  return i;
+function claveMiembro(nombre){ return nombre.trim().toLowerCase(); }
+function yoComoMiembro(){ return {[claveMiembro(yo.nombre)]: {n:yo.nombre, c:yo.color}}; }
+// setDoc con merge y arrayUnion/arrayRemove: cada escritura toca solo su
+// trozo, así dos sellos a la vez no se pisan.
+// datos es una función: fs (y arrayUnion) solo existen tras cargar el SDK.
+async function escribirGrupo(datos){ const ref = await refGrupo(); await fs.setDoc(ref, datos(), {merge:true}); }
+function aplicarGrupo(g){
+  const m = g?.m || {};
+  miembros = Object.values(m).map(x=>({name:x.n, color:x.c}));
+  sellos = [];
+  for(const [place_key, claves] of Object.entries(g?.s || {}))
+    for(const k of claves)
+      if(m[k]) sellos.push({place_key, member_name:m[k].n, member_color:m[k].c});
 }
 const local = {
   leer(){ return JSON.parse(localStorage.getItem('pasaporte-sellos-local')||'[]'); },
   guardar(s){ localStorage.setItem('pasaporte-sellos-local', JSON.stringify(s)); }
 };
 
-// Cada carga lleva un número: si termina después de otra más nueva (la
-// recarga de 30 s frente a la de tras sellar), se descarta y no pisa el estado.
-let cargaActual = 0;
+// Online, los sellos llegan en directo por onSnapshot y cada cambio repinta.
+// Cada suscripción lleva un número: si cambias de grupo mientras otra se
+// prepara, la vieja se descarta y no pisa el estado.
+let escuchaActual = 0, desuscribir = null;
 async function cargarSellos(){
-  const carga = ++cargaActual;
+  const escucha = ++escuchaActual;
+  desuscribir?.(); desuscribir = null;
   if(!yo){ sellos=[]; miembros=[]; return; }
-  if(ONLINE){
-    const clave = await hashCodigo(yo.codigo);
-    const doc = await leerDoc();
-    if(carga !== cargaActual) return;
-    const grupo = doc.grupos[clave] || {m:[], s:{}};
-    miembros = grupo.m.map(m=>({name:m[0], color:m[1]}));
-    sellos = [];
-    for(const [place_key, idxs] of Object.entries(grupo.s))
-      for(const i of idxs)
-        if(grupo.m[i]) sellos.push({place_key, member_name:grupo.m[i][0], member_color:grupo.m[i][1]});
-  } else {
+  if(!ONLINE){
     sellos = local.leer().filter(s=>s.group_code===yo.codigo);
     miembros = [{name:yo.nombre,color:yo.color}];
+    return;
   }
+  const ref = await refGrupo();
+  if(escucha !== escuchaActual) return;
+  await new Promise((listo, fallo)=>{
+    let primera = true;
+    desuscribir = fs.onSnapshot(ref, snap=>{
+      aplicarGrupo(snap.data());
+      if(primera){ primera=false; listo(); } else pintar();
+    }, e=>{
+      if(primera){ primera=false; fallo(e); }
+      else aviso('Se cortó la conexión con los sellos compartidos. Recarga la página.');
+    });
+  });
 }
 async function ponerSello(place){
   if(ONLINE){
-    await mutarGrupo(g=>{
-      const i = indiceMiembro(g, yo.nombre, yo.color);
-      const lista = g.s[place.catalogKey] || (g.s[place.catalogKey]=[]);
-      if(!lista.includes(i)) lista.push(i);
-    });
+    await escribirGrupo(()=>({m:yoComoMiembro(), s:{[place.catalogKey]: fs.arrayUnion(claveMiembro(yo.nombre))}}));
   } else {
     const t=local.leer();
     t.push({group_code:yo.codigo, place_key:place.catalogKey, member_name:yo.nombre, member_color:yo.color});
@@ -199,18 +190,14 @@ async function ponerSello(place){
 }
 async function quitarSello(place){
   if(ONLINE){
-    await mutarGrupo(g=>{
-      const i = g.m.findIndex(m=>mismoNombre(m[0], yo.nombre));
-      if(i>=0 && g.s[place.catalogKey])
-        g.s[place.catalogKey] = g.s[place.catalogKey].filter(x=>x!==i);
-    });
+    await escribirGrupo(()=>({s:{[place.catalogKey]: fs.arrayRemove(claveMiembro(yo.nombre))}}));
   } else {
     local.guardar(local.leer().filter(s=>!(s.group_code===yo.codigo&&s.place_key===place.catalogKey&&mismoNombre(s.member_name,yo.nombre))));
   }
 }
 async function registrarMiembro(){
   if(!ONLINE) return;
-  await mutarGrupo(g=>{ indiceMiembro(g, yo.nombre, yo.color); });
+  await escribirGrupo(()=>({m:yoComoMiembro()}));
 }
 
 // Si la foto falla al cargar se quita y queda el degradado con las iniciales.
@@ -266,7 +253,8 @@ function pintar(){
     try{
       if(sellosDe(p.catalogKey).some(esMio)) await quitarSello(p);
       else await ponerSello(p);
-      await cargarSellos(); pintar();
+      if(!ONLINE) await cargarSellos();
+      pintar();
     }catch(e){ aviso('No se pudo guardar el sello. Revisa la conexión e inténtalo otra vez.'); b.disabled=false; }
   });
 }
@@ -325,7 +313,6 @@ $('#btnHoy').onclick = ()=>{
   try{ await cargarSellos(); }catch(e){ aviso('No pude cargar los sellos compartidos; revisa la conexión.'); }
   pintar();
   if(!yo) abrirYo();
-  if(ONLINE) setInterval(async()=>{ if(yo && !document.hidden){ try{ await cargarSellos(); pintar(); }catch(e){} } }, 30000);
 })();
 </script>
 </body>
