@@ -2,6 +2,7 @@
 // pestañas del mismo grupo se ven los sellos en directo, sin tocar la base real.
 import { test, expect } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
 const SITIO = 'https://pasaporte.test/'; // https: sin él no hay crypto.subtle
@@ -50,4 +51,15 @@ test('dos personas del grupo ven sus sellos en directo', async ({ context }) => 
   await maria.locator('#sitio-la-espabila').getByRole('button', { name: 'Quitar mi sello' }).click();
   await expect(tarjeta.locator('.sellado-por')).toHaveText('Sellado por Lucia');
   await expect(lucia.locator('#cuenta')).toHaveText('1/105');
+});
+
+test('un grupo con datos rotos en la base no bloquea la página', async ({ context }) => {
+  const hash = createHash('sha256').update('pasaporte:crew-test').digest('hex').slice(0, 32);
+  const roto = { m: { a: null, maria: { n: 'Maria', c: '#1f5c4d' }, b: 5 }, s: { 'la-espabila': ['maria'], 'casa-baina': 7, x: null } };
+  await context.addInitScript(([clave, doc]) => localStorage.setItem(clave, doc), ['firestore-falso:grupos/' + hash, JSON.stringify(roto)]);
+  const page = await context.newPage();
+  await entrar(page, 'Lucia');
+  await expect(page.locator('#sitio-la-espabila .sellado-por')).toHaveText('Sellado por Maria');
+  await expect(page.locator('#cuenta')).toHaveText('1/105');
+  await expect(page.locator('#aviso')).toBeHidden();
 });

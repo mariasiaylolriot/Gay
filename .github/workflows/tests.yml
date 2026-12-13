@@ -13,11 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
       - name: Catálogo
         run: npm test
       - run: npx playwright install --with-deps chromium
-      - name: Prueba de la página (modo local)
+      - name: Prueba de la página (modo local y online con Firestore falso)
         run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()

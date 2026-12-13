@@ -140,13 +140,19 @@ function yoComoMiembro(){ return {[claveMiembro(yo.nombre)]: {n:yo.nombre, c:yo.
 // trozo, así dos sellos a la vez no se pisan.
 // datos es una función: fs (y arrayUnion) solo existen tras cargar el SDK.
 async function escribirGrupo(datos){ const ref = await refGrupo(); await fs.setDoc(ref, datos(), {merge:true}); }
+// Las reglas no pueden validar los valores de m y s: quien sepa el código
+// podría guardar basura (null, números...). Se ignora en vez de romper la carga.
+const esObjeto = x => x && typeof x === 'object';
 function aplicarGrupo(g){
-  const m = g?.m || {};
+  const m = {};
+  for(const [k, x] of Object.entries(esObjeto(g?.m) ? g.m : {}))
+    if(esObjeto(x) && typeof x.n === 'string') m[k] = {n:x.n.slice(0,30), c:x.c};
   miembros = Object.values(m).map(x=>({name:x.n, color:x.c}));
   sellos = [];
-  for(const [place_key, claves] of Object.entries(g?.s || {}))
-    for(const k of claves)
-      if(m[k]) sellos.push({place_key, member_name:m[k].n, member_color:m[k].c});
+  for(const [place_key, claves] of Object.entries(esObjeto(g?.s) ? g.s : {}))
+    if(Array.isArray(claves))
+      for(const k of claves)
+        if(m[k]) sellos.push({place_key, member_name:m[k].n, member_color:m[k].c});
 }
 const local = {
   leer(){ return JSON.parse(localStorage.getItem('pasaporte-sellos-local')||'[]'); },
@@ -160,7 +166,8 @@ let escuchaActual = 0, desuscribir = null;
 async function cargarSellos(){
   const escucha = ++escuchaActual;
   desuscribir?.(); desuscribir = null;
-  if(!yo){ sellos=[]; miembros=[]; return; }
+  sellos=[]; miembros=[]; // si falla la carga de otro grupo, no quedan los sellos del anterior
+  if(!yo) return;
   if(!ONLINE){
     sellos = local.leer().filter(s=>s.group_code===yo.codigo);
     miembros = [{name:yo.nombre,color:yo.color}];
@@ -253,7 +260,7 @@ function pintar(){
     try{
       if(sellosDe(p.catalogKey).some(esMio)) await quitarSello(p);
       else await ponerSello(p);
-      if(!ONLINE) await cargarSellos();
+      if(ONLINE) aviso(''); else await cargarSellos();
       pintar();
     }catch(e){ aviso('No se pudo guardar el sello. Revisa la conexión e inténtalo otra vez.'); b.disabled=false; }
   });
@@ -277,7 +284,7 @@ $('#btnGuardarYo').onclick = async()=>{
   yo = {nombre, codigo, color:colorElegido};
   localStorage.setItem('pasaporte-yo', JSON.stringify(yo));
   $('#dlgYo').close();
-  try{ await registrarMiembro(); await cargarSellos(); aviso(''); }
+  try{ await registrarMiembro(); await cargarSellos(); if(ONLINE) aviso(''); }
   catch(e){ aviso('Guardado en este móvil, pero no pude conectar con la base de datos compartida.'); }
   pintar();
 };
@@ -310,6 +317,7 @@ $('#btnHoy').onclick = ()=>{
   catch(e){ aviso('No pude cargar el catálogo de sitios. Recarga la página.'); return; }
   if(!ONLINE) aviso('Modo local: los sellos se guardan solo en este móvil.');
   if(ONLINE && !crypto?.subtle){ aviso('Abre la web con https:// para ver los sellos compartidos.'); pintar(); return; }
+  pintar(); // el catálogo se ve ya, aunque los sellos tarden (red lenta)
   try{ await cargarSellos(); }catch(e){ aviso('No pude cargar los sellos compartidos; revisa la conexión.'); }
   pintar();
   if(!yo) abrirYo();
