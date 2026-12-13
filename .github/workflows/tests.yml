@@ -16,6 +16,12 @@ jobs:
       - run: npm ci
       - name: Catálogo
         run: npm test
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Reglas de Firestore (emulador)
+        run: npm run test:reglas
       - run: npx playwright install --with-deps chromium
       - name: Prueba de la página (modo local y online con Firestore falso)
         run: npm run test:e2e
