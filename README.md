@@ -31,5 +31,6 @@ Cada push y cada pull request los pasa solos (pestaña Actions de GitHub):
 
 En local, una vez: `npm install` y `npx playwright install chromium`.
 
-Ojo: quien tenga el enlace y el código de grupo puede sellar. Solo
-nombres de pila, colores y sellos, nada personal.
+Ojo: quien tenga el enlace y el código de grupo puede sellar, y quien
+lea `config.js` puede borrar los sellos de todos los grupos (no hay copia
+de seguridad). Solo nombres de pila, colores y sellos, nada personal.
