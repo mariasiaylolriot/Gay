@@ -2,8 +2,8 @@
 
 **Web:** https://mariasiaylolriot.github.io/Gay/
 
-Pasaporte visual de la crew: 107 bares, restaurantes y orxateries de
-Catarroja, Valencia y Alboraya. Cada amiga entra con su nombre, su color
+Pasaporte visual de la crew: 138 bares, restaurantes y orxateries de
+Catarroja, Valencia, Alboraya y Massanassa. Cada amiga entra con su nombre, su color
 y el código secreto del grupo (sin cuentas ni contraseñas) y todas ven
 y ponen los mismos sellos.
 
