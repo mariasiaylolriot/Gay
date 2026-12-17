@@ -443,6 +443,36 @@
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bar%20Sushi%20Tune%2C%20C/%20Huelva%2C%208%2C%20Catarroja"
  },
  {
+  "catalogKey": "nuevo-mundo-catarroja",
+  "name": "Restaurante Nuevo Mundo",
+  "kind": "Restaurante",
+  "locality": "Catarroja",
+  "zone": "La Rambleta",
+  "address": "Av. la Rambleta, 52",
+  "notes": "Chino de barrio de toda la vida: rollitos, arroz tres delicias y pollo con almendras.",
+  "sourceUrl": "https://catarroja.comercioscomunitatvalenciana.com/es/comercios/view/restaurante-chino-nuevo-mundo-2",
+  "priceLevel": 1,
+  "priceRange": "10-20 €",
+  "veganAssured": null,
+  "veganEvidence": "Sin plato vegano explícito confirmado en carta/ficha de este local; opciones vegetarianas genéricas en agregadores, preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante%20Nuevo%20Mundo%2C%20Av.%20la%20Rambleta%2C%2052%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "rong-hua-catarroja",
+  "name": "Restaurante Rong Hua",
+  "kind": "Restaurante",
+  "locality": "Catarroja",
+  "zone": "Horteta",
+  "address": "Av. Ramón y Cajal, 69",
+  "notes": "El otro chino del pueblo, raciones abundantes y menú a buen precio.",
+  "sourceUrl": "https://catarroja.comercioscomunitatvalenciana.com/es/comercios/view/restaurante-chino-rong-hua",
+  "priceLevel": 1,
+  "priceRange": "10-20 €",
+  "veganAssured": null,
+  "veganEvidence": "Sin plato vegano explícito confirmado para el local de Catarroja; el tofu/vegano constado es del Rong Hua de València (C/ de la Pau), no transferible.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante%20Rong%20Hua%2C%20Av.%20Ram%C3%B3n%20y%20Cajal%2C%2069%2C%20Catarroja"
+ },
+ {
   "catalogKey": "sony-pizzeria",
   "name": "Sony Pizzería",
   "kind": "Restaurante",
