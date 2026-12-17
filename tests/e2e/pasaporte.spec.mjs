@@ -1,9 +1,11 @@
 // Prueba de humo en modo local: sirve los archivos del repo desde disco y
 // cambia config.js por uno vacío, así nunca escribe en el almacén compartido.
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
+const TOTAL = JSON.parse(readFileSync(new URL('../../catalogo.json', import.meta.url), 'utf8')).length;
 const SITIO = 'http://pasaporte.test/';
 
 test.beforeEach(async ({ page }) => {
@@ -25,8 +27,8 @@ async function entrar(page, nombre = 'Maria') {
 }
 
 test('carga el catálogo en modo local', async ({ page }) => {
-  await expect(page.locator('#cuenta')).toHaveText('0/105');
-  await expect(page.locator('.card')).toHaveCount(105);
+  await expect(page.locator('#cuenta')).toHaveText(`0/${TOTAL}`);
+  await expect(page.locator('.card')).toHaveCount(TOTAL);
   await expect(page.locator('#aviso')).toContainText('Modo local');
 });
 
@@ -44,11 +46,11 @@ test('sellar y quitar el sello', async ({ page }) => {
   await entrar(page);
   const tarjeta = page.locator('#sitio-la-espabila');
   await tarjeta.getByRole('button', { name: 'Sellar' }).click();
-  await expect(page.locator('#cuenta')).toHaveText('1/105');
+  await expect(page.locator('#cuenta')).toHaveText(`1/${TOTAL}`);
   await expect(tarjeta.locator('.sello')).toContainText('Maria');
 
   await tarjeta.getByRole('button', { name: 'Quitar mi sello' }).click();
-  await expect(page.locator('#cuenta')).toHaveText('0/105');
+  await expect(page.locator('#cuenta')).toHaveText(`0/${TOTAL}`);
 });
 
 test('el sello sigue siendo tuyo aunque cambies las mayúsculas del nombre', async ({ page }) => {
