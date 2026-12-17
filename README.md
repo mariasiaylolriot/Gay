@@ -2,13 +2,13 @@
 
 **Web:** https://mariasiaylolriot.github.io/Gay/
 
-Pasaporte visual de la crew: 105 bares, restaurantes y orxateries de
+Pasaporte visual de la crew: 107 bares, restaurantes y orxateries de
 Catarroja, Valencia y Alboraya. Cada amiga entra con su nombre, su color
 y el código secreto del grupo (sin cuentas ni contraseñas) y todas ven
 y ponen los mismos sellos.
 
 - `index.html` — toda la app, HTML/CSS/JS sin dependencias.
-- `catalogo.json` — los sitios (nombre, tipo, pueblo, dirección, nota).
+- `catalogo.json` — los sitios (nombre, tipo, pueblo, dirección, nota, precio, vegano asegurado o sin confirmar y enlace a la ficha de Google).
 - `config.js` — la configuración de Firestore (proyecto Etome, `etome-3b4b6`).
   La apiKey es pública a propósito y está limitada en Google Cloud a
   Firestore y a `mariasiaylolriot.github.io`/`localhost:8000`.
