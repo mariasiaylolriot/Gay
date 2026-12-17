@@ -49,6 +49,14 @@
   .colores{display:flex;gap:8px;margin-top:6px}
   .colores button{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid transparent}
   .colores button.activo{border-color:var(--tinta)}
+  #reco{margin-top:18px;background:var(--papel);border:1px solid #e3d3ae;border-radius:16px;padding:14px}
+  #reco h2{margin:0 0 4px;font-size:1.15rem}
+  #reco .sub{font-family:system-ui;font-size:.88rem;color:#6b5744;margin:0 0 10px}
+  .reco-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+  .reco-item{border:1px solid #e3d3ae;border-radius:14px;padding:12px;background:#fff}
+  .reco-item h3{margin:2px 0 4px;font-size:1rem}
+  .reco-item p{font-family:system-ui;font-size:.85rem;margin:4px 0;line-height:1.4}
+  .faltan{font-family:system-ui;font-size:.8rem;margin-top:6px;color:#8a6d3b}
   footer{text-align:center;padding:24px;font-family:system-ui;font-size:.82rem;color:#8a6d3b}
 </style>
 </head>
@@ -78,6 +86,12 @@
       <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="Bar">Bar</span><span class="chip" data-v="Restaurante">Restaurante</span><span class="chip" data-v="Orxateria">Orxateria</span><span class="chip" data-v="Bodega">Bodega</span><span class="chip" data-v="Cafetería">Cafetería</span>
     </div></div>
   </section>
+  <section id="reco" aria-label="Recomendaciones para la crew">
+    <h2>Recomendaciones para la crew</h2>
+    <p class="sub">Sitios donde aún no habéis ido todas. Primero los que ya ha probado alguien y faltan pocas; elige tipo de comida si os apetece algo concreto.</p>
+    <div class="chips" id="recoCocinas"></div>
+    <div class="reco-lista" id="recoLista"></div>
+  </section>
   <div class="grid" id="grid"></div>
 </main>
 <footer>Hecho para la crew · los sellos se comparten con vuestro código de grupo</footer>
@@ -102,7 +116,7 @@ const FIREBASE_SDK = '13.5.0';
 const COLORES = ['#7a1f2b','#1f5c4d','#274b8f','#b26a00','#6b2d8f','#a63d63','#33691e','#455a64'];
 let catalogo = [], sellos = [], miembros = [];
 let yo = null; try{ yo = JSON.parse(localStorage.getItem('pasaporte-yo') || 'null'); }catch(e){}
-let filtro = {sellado:'', locality:'', kind:'', q:''};
+let filtro = {sellado:'', locality:'', kind:'', q:'', cocina:''};
 let colorElegido = (yo && yo.color) || COLORES[0];
 
 const $ = s => document.querySelector(s);
@@ -224,18 +238,60 @@ function esMio(s){ return yo && mismoNombre(s.member_name, yo.nombre); }
 function precioTexto(p){ if(p.priceRange) return p.priceRange; const n=p.priceLevel; return n? '€'.repeat(n)+' · '+({1:'económico',2:'medio',3:'alto',4:'muy alto'}[n]||'') : 'precio sin confirmar'; }
 function veganoTexto(p){ return p.veganAssured===true?'🌱 vegano asegurado':(p.veganAssured===false?'sin opción vegana':'🌱 vegano sin confirmar'); }
 function googleUrl(p){ return p.googleUrl || ('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.name,p.address,p.locality].filter(Boolean).join(', '))); }
+function cocinaDe(p){
+  const t=(p.name+' '+(p.notes||'')+' '+p.kind).toLowerCase();
+  if(/orxat|horchata|fartons/.test(t)) return 'Orxata y dulce';
+  if(/vegan|vegetarian/.test(t) && p.veganAssured===true) return 'Vegano asegurado';
+  if(/chino|asiát|asiat|japon|sushi|ramen|thai|corean|dumpling|gyoza/.test(t)) return 'Asiática';
+  if(/georgian|khachapuri|pkhali/.test(t)) return 'Georgiana';
+  if(/pizza|italian|pasta|trattoria/.test(t)) return 'Italiana';
+  if(/mexican|taco|burrito/.test(t)) return 'Mexicana';
+  if(/hamburgues|burger|smash/.test(t)) return 'Hamburguesas';
+  if(/arroz|paella|all i pebre|titaina|albufera/.test(t)) return 'Arroces y Albufera';
+  if(/marisco|pescado|pescader|ostras|clóchinas|clochinas/.test(t)) return 'Pescado y marisco';
+  if(/bodega|vino|vermut|copas|cóctel|coctel/.test(t)) return 'Bodega y copas';
+  if(/cafeter|café|cafe|dulce|pasteler|helad/.test(t)) return 'Café y dulce';
+  if(/almuerzo|bocadillo|brascada|tapas|bar/.test(t)) return 'Almuerzo y tapas';
+  return p.kind==='Restaurante' ? 'Mediterránea' : p.kind;
+}
+function faltanEn(p){
+  const hanIdo=new Set(sellosDe(p.catalogKey).map(x=>x.member_name.toLowerCase()));
+  return miembros.filter(m=>!hanIdo.has(m.name.toLowerCase()));
+}
+function pintarReco(){
+  const caja=$('#recoLista'), chips=$('#recoCocinas');
+  const cocinas=[...new Set(catalogo.map(cocinaDe))].sort((a,b)=>a.localeCompare(b,'es'));
+  chips.innerHTML=['',...cocinas].map(c=>`<span class="chip ${filtro.cocina===c?'activo':''}" data-cocina="${esc(c)}">${esc(c||'Toda comida')}</span>`).join('');
+  chips.querySelectorAll('[data-cocina]').forEach(ch=>ch.onclick=()=>{ filtro.cocina=ch.dataset.cocina; pintar(); });
+  if(!miembros.length){ caja.innerHTML='<p style="font-family:system-ui">Entra con vuestro código de grupo para ver cuántos sellos tiene cada una y qué os falta por probar juntas.</p>'; return; }
+  const dia=Math.floor(Date.now()/86400000);
+  const candidatas=catalogo
+    .filter(p=>(!filtro.cocina || cocinaDe(p)===filtro.cocina) && faltanEn(p).length>0)
+    .map((p,i)=>({p, hanIdo:sellosDe(p.catalogKey).length, faltan:faltanEn(p), orden:(i*37+dia*13)%997}))
+    .sort((a,b)=> (b.hanIdo-a.hanIdo) || (a.faltan.length-b.faltan.length) || (a.orden-b.orden))
+    .slice(0,6);
+  caja.innerHTML=candidatas.map(({p,hanIdo,faltan})=>`<article class="reco-item">
+      <div class="meta">${esc(cocinaDe(p))} · ${esc(p.locality)}${p.zone?' · '+esc(p.zone):''}</div>
+      <h3>${esc(p.name)}</h3>
+      <p>${hanIdo?`Ya han ido ${hanIdo} de ${miembros.length}`:'Todavía no ha ido nadie'} · ${esc(precioTexto(p))} · ${esc(veganoTexto(p))}</p>
+      <p><b>Faltan:</b> ${faltan.map(m=>`<span style="color:${color(m.color)}">${esc(m.name)}</span>`).join(', ')}</p>
+      <a class="boton secundario" href="#sitio-${esc(p.catalogKey)}">Ver tarjeta</a>
+    </article>`).join('') || '<p style="font-family:system-ui">Con ese tipo de comida ya habéis ido todas a todo. Probad otra cocina.</p>';
+}
 function pintar(){
   const sellados = new Set(sellos.map(s=>s.place_key));
   $('#cuenta').textContent = sellados.size + '/' + catalogo.length;
   const crew = miembros.length ? miembros : (yo?[{name:yo.nombre,color:yo.color}]:[]);
-  $('#crew').innerHTML = crew.map(m=>`<span style="background:${color(m.color)}">${esc(m.name)}</span>`).join('');
+  const porMiembro={}; for(const x of sellos) porMiembro[x.member_name.toLowerCase()]=(porMiembro[x.member_name.toLowerCase()]||0)+1;
+  $('#crew').innerHTML = crew.map(m=>`<span style="background:${color(m.color)}">${esc(m.name)} · ${porMiembro[m.name.toLowerCase()]||0} sellos</span>`).join('');
+  pintarReco();
   const q = filtro.q.toLowerCase();
   const lista = catalogo.filter(p=>{
     if(filtro.locality && p.locality!==filtro.locality) return false;
     if(filtro.kind && p.kind!==filtro.kind) return false;
     if(filtro.sellado==='si' && !sellados.has(p.catalogKey)) return false;
     if(filtro.sellado==='no' && sellados.has(p.catalogKey)) return false;
-    if(q && !(p.name+' '+p.locality+' '+(p.zone||'')+' '+p.kind).toLowerCase().includes(q)) return false;
+    if(q && !(p.name+' '+p.locality+' '+(p.zone||'')+' '+p.kind+' '+cocinaDe(p)).toLowerCase().includes(q)) return false;
     return true;
   });
   $('#grid').innerHTML = lista.map(p=>{
@@ -246,12 +302,14 @@ function pintar(){
       <div class="foto" style="background:${tono(p.name)}">${esc(iniciales(p.name))}${fotoHtml(p)}</div>
       ${primero?`<div class="sello" style="color:${color(primero.member_color)}">Sellado<br>${esc(primero.member_name)}</div>`:''}
       <div class="cuerpo">
-        <div class="meta">${esc(p.kind)} · ${esc(p.locality)}${p.zone?' · '+esc(p.zone):''}</div>
+        <div class="meta">${esc(p.kind)} · ${esc(cocinaDe(p))} · ${esc(p.locality)}${p.zone?' · '+esc(p.zone):''}</div>
         <h2>${esc(p.name)}</h2>
         <p class="nota">${esc(p.notes||'')}</p>
         <div class="dir">${esc(p.address||'')}</div>
         <div class="datos"><span>${esc(precioTexto(p))}</span><span>${esc(veganoTexto(p))}</span></div>
         ${ss.length?`<div class="sellado-por">Sellado por ${ss.map(s=>`<b style="color:${color(s.member_color)}">${esc(s.member_name)}</b>`).join(', ')}</div>`:''}
+        ${miembros.length && faltanEn(p).length?`<div class="faltan">Faltan por ir: ${faltanEn(p).map(m=>esc(m.name)).join(', ')}</div>`:''}
+        ${miembros.length && !faltanEn(p).length?'<div class="faltan">Habéis ido todas ✓</div>':''}
       </div>
       <div class="acciones">
         <button data-sellar="${esc(p.catalogKey)}">${mio?'Quitar mi sello':'Sellar'}</button>
@@ -313,7 +371,7 @@ $('#btnHoy').onclick = ()=>{
   const sellados = new Set(sellos.map(s=>s.place_key));
   const libres = catalogo.filter(p=>!sellados.has(p.catalogKey));
   const p = libres[Math.floor(Math.random()*libres.length)] || catalogo[0];
-  filtro={sellado:'',locality:'',kind:'',q:''}; $('#busca').value='';
+  filtro={sellado:'',locality:'',kind:'',q:'',cocina:''}; $('#busca').value='';
   document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('activo',i===0)));
   pintar();
   document.getElementById('sitio-'+p.catalogKey)?.scrollIntoView({behavior:'smooth',block:'center'});
