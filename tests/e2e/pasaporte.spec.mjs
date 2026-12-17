@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
-const TOTAL = JSON.parse(readFileSync(new URL('../../catalogo.json', import.meta.url), 'utf8')).length;
+const CATALOGO = JSON.parse(readFileSync(new URL('../../catalogo.json', import.meta.url), 'utf8'));
+const TOTAL = CATALOGO.length;
 const SITIO = 'http://pasaporte.test/';
 
 test.beforeEach(async ({ page }) => {
@@ -65,7 +66,7 @@ test('filtros y buscador', async ({ page }) => {
   await page.getByRole('button', { name: 'Cancelar' }).click();
   await page.getByRole('button', { name: /Filtros/ }).click();
   await page.locator('[data-f="locality"] .chip[data-v="Alboraya"]').click();
-  await expect(page.locator('.card')).toHaveCount(9);
+  await expect(page.locator('.card')).toHaveCount(CATALOGO.filter(p => p.locality === 'Alboraya').length);
   await page.locator('#busca').fill('zzz-no-existe');
   await expect(page.getByText('Ningún sitio con esos filtros.')).toBeVisible();
 });
