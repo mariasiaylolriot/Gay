@@ -1439,6 +1439,34 @@
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20La%20Fontana%2C%20Av.%20Blasco%20Ib%C3%A1%C3%B1ez%2C%2097%2C%20Massanassa"
  },
  {
+  "catalogKey": "don-diavolo-massanassa",
+  "name": "Don Diavolo",
+  "kind": "Bar",
+  "locality": "Massanassa",
+  "zone": "Sequia Segon Braç",
+  "address": "C/ Sequia Segon Braç, 56",
+  "notes": "Local de copas de fin de semana en Massanassa: terraza y música, viernes y sábado de noche.",
+  "sourceUrl": "https://zonadeclubs.com/local-dondiavolo",
+  "priceLevel": null,
+  "veganAssured": null,
+  "veganEvidence": "Local de copas, sin carta de comida constada; vegano no aplica/sin confirmar.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Don%20Diavolo%2C%20C%2F%20Sequia%20Segon%20Bra%C3%A7%2C%2056%2C%20Massanassa"
+ },
+ {
+  "catalogKey": "bar-piscina-la-yesa",
+  "name": "Bar Piscina La Yesa",
+  "kind": "Bar",
+  "locality": "La Yesa",
+  "zone": "Piscina municipal",
+  "address": "Camino San Roque, s/n",
+  "notes": "Bar de la piscina municipal: bocadillos, tapas, paellas por encargo y terraza de verano.",
+  "sourceUrl": "https://www.layesa.es/pagina/bar-piscina-municipal",
+  "priceLevel": null,
+  "veganAssured": null,
+  "veganEvidence": "Bocadillos y tapas tradicionales según ayuntamiento/reseñas; sin plato vegano explícito confirmado.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bar%20Piscina%20La%20Yesa%2C%20Camino%20San%20Roque%2C%20s%2Fn%2C%20La%20Yesa"
+ },
+ {
   "catalogKey": "santa-catalina",
   "name": "Horchatería de Santa Catalina",
   "kind": "Orxateria",
