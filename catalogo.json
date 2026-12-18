@@ -1870,10 +1870,11 @@
   "address": "Pl. del Carmen, 6",
   "notes": "Arroces distintos cada día y menú casero; mejor reservar.",
   "sourceUrl": "https://www.valenciabonita.es/2019/12/12/la-pepa-bluespace-alboraya/",
-  "priceLevel": 1,
+  "priceLevel": 2,
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=La%20Pepa%2C%20Pl.%20del%20Carmen%2C%206%2C%20Alboraya"
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=La%20Pepa%2C%20Pl.%20del%20Carmen%2C%206%2C%20Alboraya",
+  "priceRange": "20-30 €"
  },
  {
   "catalogKey": "la-chipirona-playa",
