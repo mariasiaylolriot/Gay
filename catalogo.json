@@ -1151,7 +1151,11 @@
   "veganAssured": null,
   "veganEvidence": "Trellat Benimaclet: minipizzas sorpresa adaptables y opciones vegetarianas; solo un resumen IA menciona alternativas veganas, sin plato vegano nombrado en carta/fuente sólida.",
   "priceRange": "1-10 €",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Trellat%2C%20C/%20del%20Doctor%20Vicent%20Zaragoza%2C%2029%2C%20Valencia"
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Trellat%2C%20C/%20del%20Doctor%20Vicent%20Zaragoza%2C%2029%2C%20Valencia",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Benimaclet_-_Trellat.jpg/500px-Benimaclet_-_Trellat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "fotoAutor": "Francesc Fort",
+  "fotoLicencia": "CC BY-SA 4.0",
+  "fotoFuente": "https://commons.wikimedia.org/wiki/File:Benimaclet_-_Trellat.jpg"
  },
  {
   "catalogKey": "olegari-benimaclet",
