@@ -1829,13 +1829,13 @@
   "kind": "Restaurante",
   "locality": "Alboraya",
   "zone": "La Patacona",
-  "address": "Av. Mare Nostrum, 4",
+  "address": "Pg. Marítim de la Patacona, 3",
   "notes": "Arroces y paellas con terraza frente a la playa de la Patacona.",
   "sourceUrl": "https://www.salir.com/cocoa-patacona-valencia-neg-139844.html",
   "priceLevel": 2,
   "veganAssured": null,
   "veganEvidence": "HappyCow: sirve carne, con opciones veganas sin detallar. https://www.happycow.net/reviews/cocoa-patacona-valencia-404446",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Cocoa%20Patacona%2C%20Av.%20Mare%20Nostrum%2C%204%2C%20Alboraya"
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Cocoa%20Patacona%2C%20Pg.%20Mar%C3%ADtim%20de%20la%20Patacona%2C%203%2C%20Alboraya"
  },
  {
   "catalogKey": "casa-patacona",
@@ -1895,32 +1895,18 @@
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=La%20Chipirona%20Playa%2C%20Pg.%20Mar%C3%ADtim%20de%20la%20Patacona%2C%2015%2C%20Alboraya"
  },
  {
-  "catalogKey": "tacosi-halal",
-  "name": "TACOSI Halal",
-  "kind": "Restaurante",
-  "locality": "Catarroja",
-  "zone": "La Rambleta",
-  "address": "Av. la Rambleta, 40",
-  "notes": "Marroquí halal: cuscús, tajín de cordero y pastela. De lo mejor valorado del pueblo.",
-  "sourceUrl": "https://gastroranking.es/r/restaurante-tacosi-halal_235689/",
-  "priceLevel": 1,
-  "veganAssured": null,
-  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=TACOSI%20Halal%2C%20Av.%20la%20Rambleta%2C%2040%2C%20Catarroja"
- },
- {
   "catalogKey": "bocateria-galvez",
   "name": "Bocatería Gálvez",
   "kind": "Bar",
   "locality": "Catarroja",
-  "zone": "",
-  "address": "",
+  "zone": "La Rambleta",
+  "address": "Av. la Rambleta, 47",
   "notes": "Bar de referencia para almorzar en Catarroja.",
   "sourceUrl": "https://gastroranking.es/r/bocateria-galvez_175017/",
   "priceLevel": 1,
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bocater%C3%ADa%20G%C3%A1lvez%2C%20Catarroja"
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bocater%C3%ADa%20G%C3%A1lvez%2C%20Av.%20la%20Rambleta%2C%2047%2C%20Catarroja"
  },
  {
   "catalogKey": "el-divan",
@@ -1935,34 +1921,6 @@
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa%20El%20Div%C3%A1n%2C%20Av.%20Rei%20Jaume%20I%2C%202%2C%20Catarroja"
- },
- {
-  "catalogKey": "arantxa-2",
-  "name": "Arantxa 2",
-  "kind": "Restaurante",
-  "locality": "Catarroja",
-  "zone": "Camí Real",
-  "address": "Camí Reial, 128",
-  "notes": "Mediterráneo: carnes a la brasa y pescado fresco.",
-  "sourceUrl": "https://www.minube.net/place/arantxa-2-restaurant--a105644",
-  "priceLevel": 2,
-  "veganAssured": null,
-  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Arantxa%202%2C%20Cam%C3%AD%20Reial%2C%20128%2C%20Catarroja"
- },
- {
-  "catalogKey": "zitos-massanassa",
-  "name": "Zito's",
-  "kind": "Restaurante",
-  "locality": "Massanassa",
-  "zone": "",
-  "address": "",
-  "notes": "Carta amplia y variada; de lo mejor puntuado de Massanassa.",
-  "sourceUrl": "https://gastroranking.es/r/restaurante-zitos-massanassa_205473/",
-  "priceLevel": null,
-  "veganAssured": null,
-  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Zito's%2C%20Massanassa"
  },
  {
   "catalogKey": "asador-7-de-julio",
@@ -2019,20 +1977,6 @@
   "veganAssured": true,
   "veganEvidence": "Restaurante vegetariano con muchas opciones veganas (HappyCow).",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Copenhagen%2C%20C%2F%20del%20Literat%20Azor%C3%ADn%2C%208%2C%20Valencia"
- },
- {
-  "catalogKey": "jardin-urbano",
-  "name": "Jardín Urbano",
-  "kind": "Restaurante",
-  "locality": "Valencia",
-  "zone": "Ruzafa",
-  "address": "C/ de Pere III el Gran, 26",
-  "notes": "Todo vegano, en Ruzafa; mejor reservar.",
-  "sourceUrl": "https://www.happycow.net/reviews/jardin-urbano-valencia-100021",
-  "priceLevel": 2,
-  "veganAssured": true,
-  "veganEvidence": "Local 100% vegetal según HappyCow.",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Jard%C3%ADn%20Urbano%2C%20C%2F%20de%20Pere%20III%20el%20Gran%2C%2026%2C%20Valencia"
  },
  {
   "catalogKey": "cafe-madrigal",
