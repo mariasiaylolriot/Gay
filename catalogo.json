@@ -1908,7 +1908,8 @@
   "address": "Av. Ramón y Cajal, 110",
   "notes": "Cocina nepalí e india; de lo mejor puntuado del pueblo (4,9 en Maps).",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Namaste%20Nepal%2C%20Av.%20Ram%C3%B3n%20y%20Cajal%2C%20110%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 1,
+  "priceRange": "10-20 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Namaste%20Nepal%2C%20Av.%20Ram%C3%B3n%20y%20Cajal%2C%20110%2C%20Catarroja"
@@ -1922,7 +1923,8 @@
   "address": "C/ Joan Giner, 17",
   "notes": "Parrilla y carnes a la brasa; abre desde el almuerzo.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Volcano%20Parrilla%2C%20C%2F%20Joan%20Giner%2C%2017%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 2,
+  "priceRange": "10-30 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Volcano%20Parrilla%2C%20C%2F%20Joan%20Giner%2C%2017%2C%20Catarroja"
@@ -1936,7 +1938,8 @@
   "address": "C/ Josep Serra Carsí, 14",
   "notes": "Bar-restaurante de almuerzos y tapas.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Bar%20La%20Brava%2C%20C%2F%20Josep%20Serra%20Cars%C3%AD%2C%2014%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 1,
+  "priceRange": "10-20 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bar%20La%20Brava%2C%20C%2F%20Josep%20Serra%20Cars%C3%AD%2C%2014%2C%20Catarroja"
@@ -1950,7 +1953,8 @@
   "address": "Av. la Rambleta, 59",
   "notes": "Arrocería de la Rambleta.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20d'%C3%80lex%2C%20Av.%20la%20Rambleta%2C%2059%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 2,
+  "priceRange": "20-30 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20d'%C3%80lex%2C%20Av.%20la%20Rambleta%2C%2059%2C%20Catarroja"
@@ -1964,7 +1968,8 @@
   "address": "Av. la Rambleta, 67",
   "notes": "Bar-restaurante de almuerzos y menú en la Rambleta.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Els%20Mossets%2C%20Av.%20la%20Rambleta%2C%2067%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 1,
+  "priceRange": "10-20 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Els%20Mossets%2C%20Av.%20la%20Rambleta%2C%2067%2C%20Catarroja"
@@ -1978,7 +1983,8 @@
   "address": "C/ Sant Vicent Ferrer, 22",
   "notes": "Cafetería de desayunos y meriendas en el centro.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=You%20Enjoy%20Coffee%20Shop%2C%20C%2F%20Sant%20Vicent%20Ferrer%2C%2022%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 1,
+  "priceRange": "1-10 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=You%20Enjoy%20Coffee%20Shop%2C%20C%2F%20Sant%20Vicent%20Ferrer%2C%2022%2C%20Catarroja"
@@ -1992,7 +1998,8 @@
   "address": "C/ Unió Musical, 9",
   "notes": "Pastelería con café de especialidad.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Martinica%20Patisserie%2C%20C%2F%20Uni%C3%B3%20Musical%2C%209%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 1,
+  "priceRange": "1-10 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Martinica%20Patisserie%2C%20C%2F%20Uni%C3%B3%20Musical%2C%209%2C%20Catarroja"
@@ -2006,7 +2013,8 @@
   "address": "C/ Joaquim Escrivà Rector, 8",
   "notes": "Cafetería pequeña de desayunos y tostadas.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Ocho%20Kafe%2C%20C%2F%20Joaquim%20Escriv%C3%A0%20Rector%2C%208%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 1,
+  "priceRange": "1-10 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Ocho%20Kafe%2C%20C%2F%20Joaquim%20Escriv%C3%A0%20Rector%2C%208%2C%20Catarroja"
@@ -2020,7 +2028,8 @@
   "address": "Av. Generalitat Valenciana, 5",
   "notes": "Pub de copas para la noche.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Pub%20Titto%20Barroco%2C%20Av.%20Generalitat%20Valenciana%2C%205%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 1,
+  "priceRange": "10-20 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Pub%20Titto%20Barroco%2C%20Av.%20Generalitat%20Valenciana%2C%205%2C%20Catarroja"
@@ -2034,7 +2043,8 @@
   "address": "C/ Cristòfol Aguado, 1",
   "notes": "Bocatería de almuerzos donde estaba L'Anónima Burger.",
   "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Bocater%C3%ADa%20Fent%20Barri%2C%20C%2F%20Crist%C3%B2fol%20Aguado%2C%201%2C%20Catarroja",
-  "priceLevel": null,
+  "priceLevel": 1,
+  "priceRange": "1-10 €/persona",
   "veganAssured": null,
   "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bocater%C3%ADa%20Fent%20Barri%2C%20C%2F%20Crist%C3%B2fol%20Aguado%2C%201%2C%20Catarroja"
