@@ -33,21 +33,6 @@
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20Baina%2C%20Cam%C3%AD%20del%20Port%2C%20s/n%2C%20Catarroja"
  },
  {
-  "catalogKey": "la-primitiva",
-  "name": "La Primitiva",
-  "kind": "Restaurante",
-  "locality": "Catarroja",
-  "zone": "Port de Catarroja",
-  "address": "Camí del Port, 2",
-  "notes": "El otro clásico del puerto: all i pebre, titaina y terraza sobre el canal.",
-  "sourceUrl": "https://www.catarroja.es/es/pagina/port-actualidad",
-  "priceLevel": 2,
-  "veganAssured": null,
-  "veganEvidence": "Arroces, all i pebre y tapas tradicionales; sin plato vegano explícito.",
-  "priceRange": "desde 23 € (medio ~25 €)",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=La%20Primitiva%2C%20Cam%C3%AD%20del%20Port%2C%202%2C%20Catarroja"
- },
- {
   "catalogKey": "alqueria-villa-carmen",
   "name": "Alquería Villa Carmen",
   "kind": "Restaurante",
@@ -92,21 +77,6 @@
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Ra%C3%ADces%2C%20Av.%20Generalitat%20Valenciana%2C%209%2C%20Catarroja"
  },
  {
-  "catalogKey": "anonima-burger",
-  "name": "L'Anónima Burger",
-  "kind": "Bar",
-  "locality": "Catarroja",
-  "zone": "Centro",
-  "address": "C/ Cristòfol Aguado Medin, 1",
-  "notes": "El proyecto de la gente de Ca'Pepes tras la DANA: burgers y almuerzos de carne de caballo con alioli.",
-  "sourceUrl": "https://www.guiarepsol.com/es/comer/de-tapeo/reapertura-de-bares-en-valencia-tras-la-dana/",
-  "priceLevel": 1,
-  "veganAssured": null,
-  "veganEvidence": "Carta Uber Eats revisada: hamburguesas de carne/pollo, ninguna vegana.",
-  "priceRange": "burgers 10,50-15,50 €",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=L%27An%C3%B3nima%20Burger%2C%20C/%20Crist%C3%B2fol%20Aguado%20Medin%2C%201%2C%20Catarroja"
- },
- {
   "catalogKey": "meson-albufera",
   "name": "Bar-Mesón L'Albufera",
   "kind": "Bar",
@@ -134,21 +104,6 @@
   "veganAssured": null,
   "veganEvidence": "Local del Mercat Municipal de Catarroja (puesto 49); la opción vegana Beyond es de la Tasqueta de Ruzafa (València), no de esta.",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=La%20Tasqueta%20del%20Mercat%2C%20Pla%C3%A7a%20del%20Mercat%2C%20Catarroja"
- },
- {
-  "catalogKey": "los-pines",
-  "name": "Los Pines",
-  "kind": "Restaurante",
-  "locality": "Catarroja",
-  "zone": "Polígono",
-  "address": "Carrer 21, 30",
-  "notes": "Almuerzos XL de polígono, con jamón ibérico cortado a cuchillo.",
-  "sourceUrl": "https://novaluacheagastrobar.es/restaurante/restaurante-los-pines-sl/",
-  "priceLevel": 1,
-  "veganAssured": null,
-  "veganEvidence": "Comida casera de polígono; mención genérica a opciones vegetarianas, sin plato vegano.",
-  "priceRange": "1-10 € por persona",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Los%20Pines%2C%20Carrer%2021%2C%2030%2C%20Catarroja"
  },
  {
   "catalogKey": "aranda",
@@ -513,21 +468,6 @@
   "veganAssured": true,
   "veganEvidence": "Carta/Glovo: falafel (croquetas de garbanzos con especias) 4 uds. 3 €, «Vegetal Pakora» 3 € (verduras en harina de garbanzo), «Döner Kebab Falafel» 5 €. Salvedad: salsa del döner sin identificar. https://glovoapp.com/es/es/valencia/stores/david-kebab-pizzeria-val",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=David%20Kebab%20Pizzer%C3%ADa%2C%20Cam%C3%AD%20Real%2C%2078%2C%20Catarroja"
- },
- {
-  "catalogKey": "punjab-kebab-catarroja",
-  "name": "Punjab Kebab",
-  "kind": "Restaurante",
-  "locality": "Catarroja",
-  "zone": "Centro",
-  "address": "Av. Doctor Marañón, 1",
-  "notes": "Kebab para llevar junto al Doctor Marañón.",
-  "sourceUrl": "https://catarroja.comercioscomunitatvalenciana.com/es/comercios/view/punjab-kebab",
-  "priceLevel": null,
-  "veganAssured": null,
-  "veganEvidence": "Carta parcial (menukaart.menu) sin falafel ni plato vegano; platos listados con carne/huevo. https://menukaart.menu/restaurants/catarroja/pizzeria-punjab-catarroja",
-  "priceRange": "platos 5-7 €",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Punjab%20Kebab%2C%20Av.%20Doctor%20Mara%C3%B1%C3%B3n%2C%201%2C%20Catarroja"
  },
  {
   "catalogKey": "afc-takos-catarroja",
@@ -899,21 +839,6 @@
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Schuessler%20Burger%2C%20C/%20de%20Sueca%2C%204%2C%20Valencia"
  },
  {
-  "catalogKey": "burger-beer-ruzafa",
-  "name": "Burger Beer Ruzafa",
-  "kind": "Restaurante",
-  "locality": "Valencia",
-  "zone": "Ruzafa",
-  "address": "C/ de Sueca, 30",
-  "notes": "Burgers con pulled pork, nachos y tequeños para compartir.",
-  "sourceUrl": "https://www.sluurpy.es/valencia/restaurant/1836706/burger-beer-ruzafa",
-  "priceLevel": 2,
-  "veganAssured": null,
-  "veganEvidence": "Carta localizada: hamburguesa vegetariana de tofu al curry con salsa de yogurt griego (no vegana); un directorio afirma opciones veganas sin plato concreto. Sin confirmar en carta/web/Google del local de Ruzafa.",
-  "priceRange": "13-18 € hamburguesa; 15-20 €/persona",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Burger%20Beer%20Ruzafa%2C%20C/%20de%20Sueca%2C%2030%2C%20Valencia"
- },
- {
   "catalogKey": "cantina-ruzafa",
   "name": "La Cantina de Ruzafa",
   "kind": "Bar",
@@ -963,15 +888,15 @@
   "name": "Kawori",
   "kind": "Restaurante",
   "locality": "Valencia",
-  "zone": "Ruzafa",
-  "address": "C/ de Carles Cervera, 8",
+  "zone": "Ensanche",
+  "address": "C/ de Fèlix Pizcueta, 13",
   "notes": "Sushi fusión de calidad, con opciones veganas y sin gluten. Reserva.",
   "sourceUrl": "https://culturaasiatica.com/noticias/los-mejores-restaurantes-japoneses-valencia/",
   "priceLevel": 2,
   "veganAssured": true,
   "veganEvidence": "TheFork: 'Platos veganos' y carta vegetariana con secciones propias (entrantes, uramakis, nigiris, donburi); Macarfi: opciones vegetarianas-veganas. https://www.thefork.es/restaurante/kawori-r863801",
   "priceRange": "30-48 €/persona",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Kawori%2C%20C/%20de%20Carles%20Cervera%2C%208%2C%20Valencia"
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Kawori%2C%20C%2F%20de%20F%C3%A8lix%20Pizcueta%2C%2013%2C%20Valencia"
  },
  {
   "catalogKey": "la-llorona-valencia",
@@ -1002,21 +927,6 @@
   "veganEvidence": "Carta oficial sin plato etiquetado vegano: guacamole (ingredientes vegetales), nopales con miel, sopes/quesadillas con queso/nata; Google solo vegetariano. Sin confirmar plato vegano explícito. https://lachingadaruzafa.com/carta/",
   "priceRange": "20-30 €/persona",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=La%20Chingada%2C%20C/%20de%20Cura%20Femenia%2C%206%2C%20Valencia"
- },
- {
-  "catalogKey": "tecolotes-valencia",
-  "name": "Tecolotes",
-  "kind": "Restaurante",
-  "locality": "Valencia",
-  "zone": "Ruzafa",
-  "address": "C/ de Sueca, 51",
-  "notes": "Taquería económica de noches: nachos picantes, guacamole y tacos.",
-  "sourceUrl": "https://recetasmexas.com/restaurantes/tecolotes-valencia",
-  "priceLevel": 1,
-  "veganAssured": null,
-  "veganEvidence": "Google solo 'Opciones vegetarianas'; un agregador afirma opciones veganas sin concretar plato. Sin confirmar en carta/web/Google.",
-  "priceRange": "10-20 €/persona",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Tecolotes%2C%20C/%20de%20Sueca%2C%2051%2C%20Valencia"
  },
  {
   "catalogKey": "tko-tacos",
@@ -1207,15 +1117,15 @@
   "name": "Komekalla",
   "kind": "Restaurante",
   "locality": "Valencia",
-  "zone": "Benimaclet",
-  "address": "C/ d'Emili Baró, 12",
+  "zone": "Rascanya",
+  "address": "C/ de Pere Cabanes, 82",
   "notes": "Menús de pizza, burger o kebab por unos 10-14 €.",
   "sourceUrl": "https://komekallabenimacletvalencia.com/",
   "priceLevel": 1,
   "veganAssured": null,
   "veganEvidence": "Carta con falafel, bocadillo/kebab vegetal, pero el vegetal lleva queso y salsa y nada se etiqueta vegano explícito.",
   "priceRange": "1-10 €",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Komekalla%2C%20C/%20d%27Emili%20Bar%C3%B3%2C%2012%2C%20Valencia"
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Komekalla%2C%20C%2F%20de%20Pere%20Cabanes%2C%2082%2C%20Valencia"
  },
  {
   "catalogKey": "bar-patraix",
@@ -1261,21 +1171,6 @@
   "veganEvidence": "Canelones veganos de berenjena con boloñesa vegana (10 €) y berenjena rellena de boloñesa vegana según Spinach; HappyCow confirma plato principal vegano y falafel.",
   "priceRange": "10-20 €",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Malafama%2C%20C/%20dels%20Campaners%2C%2022%2C%20Valencia"
- },
- {
-  "catalogKey": "bodegueta-campanar",
-  "name": "La Bodegueta de Campanar",
-  "kind": "Bar",
-  "locality": "Valencia",
-  "zone": "Campanar",
-  "address": "C/ del Molí de la Marquesa, 18",
-  "notes": "Tapas tradicionales con terraza en el casco de Campanar.",
-  "sourceUrl": "https://labodeguetadecampanar.eatbu.com/?lang=es",
-  "priceLevel": null,
-  "veganAssured": null,
-  "veganEvidence": "Tapas tradicionales, huevos rotos, croquetas, entrecot; sin plato vegano explícito localizado.",
-  "priceRange": "10-20 €",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=La%20Bodegueta%20de%20Campanar%2C%20C/%20del%20Mol%C3%AD%20de%20la%20Marquesa%2C%2018%2C%20Valencia"
  },
  {
   "catalogKey": "bajoqueta-bar",
@@ -1414,7 +1309,7 @@
  },
  {
   "catalogKey": "bar-sueca",
-  "name": "Bar Sueca",
+  "name": "Casa Ru",
   "kind": "Restaurante",
   "locality": "Valencia",
   "zone": "Russafa",
@@ -1425,7 +1320,7 @@
   "priceRange": "1-10 €",
   "veganAssured": null,
   "veganEvidence": "Constan opciones vegetarianas; plato vegano explícito sin confirmar, preguntar al pedir.",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bar%20Sueca%2C%20Carrer%20de%20Sueca%2C%2065%2C%20Valencia"
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20Ru%2C%20Carrer%20de%20Sueca%2C%2065%2C%20Valencia"
  },
  {
   "catalogKey": "the-nature",
@@ -1764,21 +1659,6 @@
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Orxateria%20Nou%20Bonaire%2C%20Av.%20de%20la%20Horchata%2C%2028%2C%20Alboraya"
  },
  {
-  "catalogKey": "vida",
-  "name": "Horchatería Vida",
-  "kind": "Orxateria",
-  "locality": "Alboraya",
-  "zone": "La huerta",
-  "address": "Partida de Saboya, 6",
-  "notes": "Enclavada en la huerta: horchata entre campos de chufa.",
-  "sourceUrl": "https://www.turismoalboraya.es/es/planifica",
-  "priceLevel": 1,
-  "veganAssured": null,
-  "veganEvidence": "Tripadvisor etiqueta vegan options genérico, pero ningún plato/bebida se nombra vegano; fartolado es fartón con helado.",
-  "priceRange": "1-10 €",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Horchater%C3%ADa%20Vida%2C%20Partida%20de%20Saboya%2C%206%2C%20Alboraya"
- },
- {
   "catalogKey": "lobrador",
   "name": "Horchatería L'Obrador de Bou",
   "kind": "Orxateria",
@@ -1792,21 +1672,6 @@
   "veganEvidence": "Spinach/HappyCow: horchata vegana y helados veganos (pistacho, coco, avellana); ingredientes oficiales agua, chufa eco y azúcar opcional. Fartons/bollería veganos NO disponibles.",
   "priceRange": "1-10 €",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Horchater%C3%ADa%20L%27Obrador%20de%20Bou%2C%20Av.%20Mare%20Nostrum%2C%207%2C%20Alboraya"
- },
- {
-  "catalogKey": "sequer-lo-blanch",
-  "name": "Sequer Lo Blanch",
-  "kind": "Orxateria",
-  "locality": "Alboraya",
-  "zone": "La huerta",
-  "address": "Camí Fondo, 23",
-  "notes": "Espacio en la huerta con horchatería, foodtrucks, almuerzos a la brasa y música.",
-  "sourceUrl": "http://www.sequerloblanch.com/",
-  "priceLevel": 1,
-  "veganAssured": null,
-  "veganEvidence": "Carta OpenTable con humus de garrofó y berenjenas encurtidas sin etiqueta vegana; helados sin lactosa no equivalen a vegano y horchata sin mención vegana del local.",
-  "priceRange": "Hasta 30 €",
-  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Sequer%20Lo%20Blanch%2C%20Cam%C3%AD%20Fondo%2C%2023%2C%20Alboraya"
  },
  {
   "catalogKey": "toni-port-saplaya",
@@ -2033,5 +1898,155 @@
   "veganAssured": true,
   "veganEvidence": "Restaurante todo vegano (Spinach, HappyCow).",
   "googleUrl": "https://www.google.com/maps/search/?api=1&query=Mestiza%2C%20C%2F%20de%20la%20Reina%2C%20186%2C%20Valencia"
+ },
+ {
+  "catalogKey": "namaste-nepal",
+  "name": "Namaste Nepal",
+  "kind": "Restaurante",
+  "locality": "Catarroja",
+  "zone": "",
+  "address": "Av. Ramón y Cajal, 110",
+  "notes": "Cocina nepalí e india; de lo mejor puntuado del pueblo (4,9 en Maps).",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Namaste%20Nepal%2C%20Av.%20Ram%C3%B3n%20y%20Cajal%2C%20110%2C%20Catarroja",
+  "priceLevel": 1,
+  "priceRange": "10-20 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Namaste%20Nepal%2C%20Av.%20Ram%C3%B3n%20y%20Cajal%2C%20110%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "volcano-parrilla",
+  "name": "Volcano Parrilla",
+  "kind": "Restaurante",
+  "locality": "Catarroja",
+  "zone": "",
+  "address": "C/ Joan Giner, 17",
+  "notes": "Parrilla y carnes a la brasa; abre desde el almuerzo.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Volcano%20Parrilla%2C%20C%2F%20Joan%20Giner%2C%2017%2C%20Catarroja",
+  "priceLevel": 2,
+  "priceRange": "10-30 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Volcano%20Parrilla%2C%20C%2F%20Joan%20Giner%2C%2017%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "bar-la-brava",
+  "name": "Bar La Brava",
+  "kind": "Bar",
+  "locality": "Catarroja",
+  "zone": "",
+  "address": "C/ Josep Serra Carsí, 14",
+  "notes": "Bar-restaurante de almuerzos y tapas.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Bar%20La%20Brava%2C%20C%2F%20Josep%20Serra%20Cars%C3%AD%2C%2014%2C%20Catarroja",
+  "priceLevel": 1,
+  "priceRange": "10-20 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bar%20La%20Brava%2C%20C%2F%20Josep%20Serra%20Cars%C3%AD%2C%2014%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "casa-d-alex",
+  "name": "Casa d'Àlex",
+  "kind": "Restaurante",
+  "locality": "Catarroja",
+  "zone": "La Rambleta",
+  "address": "Av. la Rambleta, 59",
+  "notes": "Arrocería de la Rambleta.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20d'%C3%80lex%2C%20Av.%20la%20Rambleta%2C%2059%2C%20Catarroja",
+  "priceLevel": 2,
+  "priceRange": "20-30 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20d'%C3%80lex%2C%20Av.%20la%20Rambleta%2C%2059%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "els-mossets",
+  "name": "Els Mossets",
+  "kind": "Bar",
+  "locality": "Catarroja",
+  "zone": "La Rambleta",
+  "address": "Av. la Rambleta, 67",
+  "notes": "Bar-restaurante de almuerzos y menú en la Rambleta.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Els%20Mossets%2C%20Av.%20la%20Rambleta%2C%2067%2C%20Catarroja",
+  "priceLevel": 1,
+  "priceRange": "10-20 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Els%20Mossets%2C%20Av.%20la%20Rambleta%2C%2067%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "you-enjoy",
+  "name": "You Enjoy Coffee Shop",
+  "kind": "Cafetería",
+  "locality": "Catarroja",
+  "zone": "Centro",
+  "address": "C/ Sant Vicent Ferrer, 22",
+  "notes": "Cafetería de desayunos y meriendas en el centro.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=You%20Enjoy%20Coffee%20Shop%2C%20C%2F%20Sant%20Vicent%20Ferrer%2C%2022%2C%20Catarroja",
+  "priceLevel": 1,
+  "priceRange": "1-10 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=You%20Enjoy%20Coffee%20Shop%2C%20C%2F%20Sant%20Vicent%20Ferrer%2C%2022%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "martinica",
+  "name": "Martinica Patisserie",
+  "kind": "Cafetería",
+  "locality": "Catarroja",
+  "zone": "",
+  "address": "C/ Unió Musical, 9",
+  "notes": "Pastelería con café de especialidad.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Martinica%20Patisserie%2C%20C%2F%20Uni%C3%B3%20Musical%2C%209%2C%20Catarroja",
+  "priceLevel": 1,
+  "priceRange": "1-10 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Martinica%20Patisserie%2C%20C%2F%20Uni%C3%B3%20Musical%2C%209%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "ocho-kafe",
+  "name": "Ocho Kafe",
+  "kind": "Cafetería",
+  "locality": "Catarroja",
+  "zone": "",
+  "address": "C/ Joaquim Escrivà Rector, 8",
+  "notes": "Cafetería pequeña de desayunos y tostadas.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Ocho%20Kafe%2C%20C%2F%20Joaquim%20Escriv%C3%A0%20Rector%2C%208%2C%20Catarroja",
+  "priceLevel": 1,
+  "priceRange": "1-10 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Ocho%20Kafe%2C%20C%2F%20Joaquim%20Escriv%C3%A0%20Rector%2C%208%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "titto-barroco",
+  "name": "Pub Titto Barroco",
+  "kind": "Bar",
+  "locality": "Catarroja",
+  "zone": "",
+  "address": "Av. Generalitat Valenciana, 5",
+  "notes": "Pub de copas para la noche.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Pub%20Titto%20Barroco%2C%20Av.%20Generalitat%20Valenciana%2C%205%2C%20Catarroja",
+  "priceLevel": 1,
+  "priceRange": "10-20 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Pub%20Titto%20Barroco%2C%20Av.%20Generalitat%20Valenciana%2C%205%2C%20Catarroja"
+ },
+ {
+  "catalogKey": "fent-barri",
+  "name": "Bocatería Fent Barri",
+  "kind": "Bar",
+  "locality": "Catarroja",
+  "zone": "Centro",
+  "address": "C/ Cristòfol Aguado, 1",
+  "notes": "Bocatería de almuerzos donde estaba L'Anónima Burger.",
+  "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Bocater%C3%ADa%20Fent%20Barri%2C%20C%2F%20Crist%C3%B2fol%20Aguado%2C%201%2C%20Catarroja",
+  "priceLevel": 1,
+  "priceRange": "1-10 €/persona",
+  "veganAssured": null,
+  "veganEvidence": "Sin carta vegana constada; preguntar al pedir.",
+  "googleUrl": "https://www.google.com/maps/search/?api=1&query=Bocater%C3%ADa%20Fent%20Barri%2C%20C%2F%20Crist%C3%B2fol%20Aguado%2C%201%2C%20Catarroja"
  }
 ]
