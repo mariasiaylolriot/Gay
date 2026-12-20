@@ -46,7 +46,7 @@
   }
   .grupo{margin-bottom:12px}.grupo h2{margin:0 0 8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vino2);font-family:system-ui}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{padding:7px 13px;border-radius:999px;border:1px solid #d8c49a;background:#fff;font-family:system-ui;font-size:.88rem;cursor:pointer}
+  .chip{padding:7px 13px;border-radius:999px;border:1px solid #d8c49a;background:#fff;color:var(--tinta);font-family:system-ui;font-size:.88rem;cursor:pointer}
   .chip.activo{background:var(--vino2);color:var(--crema);border-color:var(--vino2)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
   .card{background:var(--papel);border:1px solid #e3d3ae;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 2px 8px rgba(94,20,32,.08)}
@@ -56,7 +56,7 @@
   .meta{font-family:system-ui;font-size:.8rem;color:#8a6d3b;text-transform:uppercase;letter-spacing:.08em}
   .nota{margin:8px 0;font-size:.94rem;line-height:1.4}
   .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .credito{position:absolute;left:0;right:0;bottom:0;padding:3px 8px;background:rgba(0,0,0,.55);color:#fff;font-family:system-ui;font-size:.7rem;font-weight:normal;letter-spacing:0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .credito{position:absolute;left:0;right:0;bottom:0;padding:9px 10px;line-height:1.2;background:rgba(0,0,0,.55);color:#fff;font-family:system-ui;font-size:.7rem;font-weight:normal;letter-spacing:0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dir{font-family:system-ui;font-size:.85rem;color:#6b5744}
   .datos{font-family:system-ui;font-size:.85rem;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
   .datos span{background:#f3e8cf;border-radius:999px;padding:2px 8px}
@@ -99,13 +99,13 @@
   </div>
   <section id="filtros" aria-label="Filtros">
     <div class="grupo"><h2>Sellado</h2><div class="chips" data-f="sellado">
-      <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="si">Sellados</span><span class="chip" data-v="no">Sin sellar</span>
+      <button type="button" class="chip activo" data-v="" aria-pressed="true">Todos</button><button type="button" class="chip" data-v="si" aria-pressed="false">Sellados</button><button type="button" class="chip" data-v="no" aria-pressed="false">Sin sellar</button>
     </div></div>
     <div class="grupo"><h2>Pueblo</h2><div class="chips" data-f="locality">
-      <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="Catarroja">Catarroja</span><span class="chip" data-v="Valencia">Valencia</span><span class="chip" data-v="Alboraya">Alboraya</span><span class="chip" data-v="Massanassa">Massanassa</span><span class="chip" data-v="La Yesa">La Yesa</span>
+      <button type="button" class="chip activo" data-v="" aria-pressed="true">Todos</button><button type="button" class="chip" data-v="Catarroja" aria-pressed="false">Catarroja</button><button type="button" class="chip" data-v="Valencia" aria-pressed="false">Valencia</button><button type="button" class="chip" data-v="Alboraya" aria-pressed="false">Alboraya</button><button type="button" class="chip" data-v="Massanassa" aria-pressed="false">Massanassa</button><button type="button" class="chip" data-v="La Yesa" aria-pressed="false">La Yesa</button>
     </div></div>
     <div class="grupo"><h2>Tipo</h2><div class="chips" data-f="kind">
-      <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="Bar">Bar</span><span class="chip" data-v="Restaurante">Restaurante</span><span class="chip" data-v="Orxateria">Orxateria</span><span class="chip" data-v="Bodega">Bodega</span><span class="chip" data-v="Cafetería">Cafetería</span>
+      <button type="button" class="chip activo" data-v="" aria-pressed="true">Todos</button><button type="button" class="chip" data-v="Bar" aria-pressed="false">Bar</button><button type="button" class="chip" data-v="Restaurante" aria-pressed="false">Restaurante</button><button type="button" class="chip" data-v="Orxateria" aria-pressed="false">Orxateria</button><button type="button" class="chip" data-v="Bodega" aria-pressed="false">Bodega</button><button type="button" class="chip" data-v="Cafetería" aria-pressed="false">Cafetería</button>
     </div></div>
   </section>
   </div>
@@ -284,7 +284,7 @@ function faltanEn(p){
 function pintarReco(){
   const caja=$('#recoLista'), chips=$('#recoCocinas');
   const cocinas=[...new Set(catalogo.map(cocinaDe))].sort((a,b)=>a.localeCompare(b,'es'));
-  chips.innerHTML=['',...cocinas].map(c=>`<span class="chip ${filtro.cocina===c?'activo':''}" data-cocina="${esc(c)}">${esc(c||'Toda comida')}</span>`).join('');
+  chips.innerHTML=['',...cocinas].map(c=>`<button type="button" class="chip ${filtro.cocina===c?'activo':''}" data-cocina="${esc(c)}" aria-pressed="${filtro.cocina===c}">${esc(c||'Toda comida')}</button>`).join('');
   chips.querySelectorAll('[data-cocina]').forEach(ch=>ch.onclick=()=>{ filtro.cocina=ch.dataset.cocina; pintar(); });
   if(!miembros.length){ caja.innerHTML='<p style="font-family:system-ui">Entra con vuestro código de grupo para ver cuántos sellos tiene cada una y qué os falta por probar juntas.</p>'; return; }
   const dia=Math.floor(Date.now()/86400000);
@@ -381,10 +381,10 @@ $('#btnFiltros').onclick = ()=>{
   $('#btnFiltros').setAttribute('aria-expanded', abierto);
   $('#btnFiltros').textContent = abierto ? 'Filtros ▴' : 'Filtros ▾';
 };
+function marcarChip(c, activo){ c.classList.toggle('activo', activo); c.setAttribute('aria-pressed', activo); }
 document.querySelectorAll('.chips').forEach(grupo=>{
   grupo.querySelectorAll('.chip').forEach(chip=>chip.onclick=()=>{
-    grupo.querySelectorAll('.chip').forEach(c=>c.classList.remove('activo'));
-    chip.classList.add('activo');
+    grupo.querySelectorAll('.chip').forEach(c=>marcarChip(c, c===chip));
     filtro[grupo.dataset.f] = chip.dataset.v;
     pintar();
   });
@@ -395,7 +395,7 @@ $('#btnHoy').onclick = ()=>{
   const libres = catalogo.filter(p=>!sellados.has(p.catalogKey));
   const p = libres[Math.floor(Math.random()*libres.length)] || catalogo[0];
   filtro={sellado:'',locality:'',kind:'',q:'',cocina:''}; $('#busca').value='';
-  document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('activo',i===0)));
+  document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach((c,i)=>marcarChip(c, i===0)));
   pintar();
   document.getElementById('sitio-'+p.catalogKey)?.scrollIntoView({behavior:'smooth',block:'center'});
 };
