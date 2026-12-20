@@ -1,7 +1,7 @@
 // Prueba de humo en modo local: sirve los archivos del repo desde disco y
 // cambia config.js por uno vacío, así nunca escribe en el almacén compartido.
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
@@ -95,4 +95,18 @@ test('si la foto no carga, quedan las iniciales sin crédito', async ({ page }) 
   await expect(foto.locator('img')).toHaveCount(0);
   await expect(foto.locator('.credito')).toHaveCount(0);
   await expect(foto).toHaveText('CB');
+});
+
+test('el buscador sigue a mano al bajar por la lista', async ({ page }) => {
+  await page.getByRole('button', { name: 'Cancelar' }).click();
+  await page.locator('.card').nth(40).scrollIntoViewIfNeeded();
+  await expect(page.locator('#busca')).toBeInViewport();
+});
+
+test('el icono y la imagen al compartir existen', async ({ page }) => {
+  for (const sel of ['link[rel=icon]', 'link[rel=apple-touch-icon]', 'meta[property="og:image"]']) {
+    const url = await page.locator(sel).getAttribute(sel.startsWith('meta') ? 'content' : 'href');
+    const ruta = new URL(url, SITIO).pathname.replace(/^\/(Gay\/)?/, ''); // og:image es absoluta, apunta a GitHub Pages
+    expect(existsSync(RAIZ + ruta), sel + ' -> ' + ruta).toBe(true);
+  }
 });

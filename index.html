@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pasaporte de bares y restaurantes</title>
+<meta name="description" content="El pasaporte de la crew: bares, restaurantes y orxateries de Catarroja, Valencia, Alboraya, Massanassa y La Yesa para ir sellando juntas.">
+<meta name="theme-color" content="#5e1420">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://mariasiaylolriot.github.io/Gay/">
+<meta property="og:title" content="Pasaporte de bares y restaurantes">
+<meta property="og:description" content="Bares, restaurantes y orxateries de Catarroja, Valencia, Alboraya, Massanassa y La Yesa. A sellar, amiguis.">
+<meta property="og:image" content="https://mariasiaylolriot.github.io/Gay/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pasaporte de bares y restaurantes">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{--vino:#5e1420;--vino2:#7a1f2b;--oro:#c9a24b;--crema:#f7efe0;--papel:#fffaf0;--tinta:#2b1a12}
   *{box-sizing:border-box}
@@ -22,7 +36,14 @@
   button.secundario,a.boton{background:var(--papel);color:var(--vino)}
   a.boton{display:inline-block;text-decoration:none;border:1px solid var(--oro);padding:10px 16px;border-radius:999px;font-family:system-ui;font-size:.92rem}
   #filtros{display:none;margin-top:12px;background:var(--papel);border:1px solid #e3d3ae;border-radius:16px;padding:14px}
-  #filtros.abierto{display:block}
+  #filtros.abierto{display:block;max-height:60vh;overflow-y:auto}
+  /* el buscador y los filtros se quedan arriba al bajar por la lista */
+  .fija{position:sticky;top:0;z-index:5;background:var(--crema);margin:0 -16px;padding:10px 16px;border-bottom:1px solid #e3d3ae}
+  @media (max-width:640px){
+    #reco .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 4px}
+    #reco .chips::-webkit-scrollbar{display:none}
+    #reco .chip{flex:none;white-space:nowrap}
+  }
   .grupo{margin-bottom:12px}.grupo h2{margin:0 0 8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vino2);font-family:system-ui}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
   .chip{padding:7px 13px;border-radius:999px;border:1px solid #d8c49a;background:#fff;font-family:system-ui;font-size:.88rem;cursor:pointer}
@@ -69,8 +90,9 @@
 </header>
 <main>
   <div class="aviso" id="aviso" hidden></div>
+  <div class="fija">
   <div class="barra">
-    <input type="search" id="busca" placeholder="Buscar sitio, pueblo, barrio…">
+    <input type="search" id="busca" placeholder="Buscar sitio, pueblo, barrio…" aria-label="Buscar sitio, pueblo o barrio">
     <button class="secundario" id="btnFiltros" aria-expanded="false">Filtros ▾</button>
     <button id="btnHoy">¿Dónde vamos hoy?</button>
     <button class="secundario" id="btnYo">Soy…</button>
@@ -86,6 +108,7 @@
       <span class="chip activo" data-v="">Todos</span><span class="chip" data-v="Bar">Bar</span><span class="chip" data-v="Restaurante">Restaurante</span><span class="chip" data-v="Orxateria">Orxateria</span><span class="chip" data-v="Bodega">Bodega</span><span class="chip" data-v="Cafetería">Cafetería</span>
     </div></div>
   </section>
+  </div>
   <section id="reco" aria-label="Recomendaciones para la crew">
     <h2>Recomendaciones para la crew</h2>
     <p class="sub">Sitios donde aún no habéis ido todas. Primero los que ya ha probado alguien y faltan pocas; elige tipo de comida si os apetece algo concreto.</p>
