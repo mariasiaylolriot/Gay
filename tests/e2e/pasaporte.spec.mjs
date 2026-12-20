@@ -110,3 +110,21 @@ test('el icono y la imagen al compartir existen', async ({ page }) => {
     expect(existsSync(RAIZ + ruta), sel + ' -> ' + ruta).toBe(true);
   }
 });
+
+test('los filtros se usan con el teclado', async ({ page }) => {
+  await page.getByRole('button', { name: 'Cancelar' }).click();
+  await page.getByRole('button', { name: /Filtros/ }).click();
+  const alboraya = page.locator('[data-f="locality"]').getByRole('button', { name: 'Alboraya' });
+  await alboraya.focus();
+  await page.keyboard.press('Enter');
+  await expect(alboraya).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-f="locality"]').getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.card')).toHaveCount(CATALOGO.filter(p => p.locality === 'Alboraya').length);
+});
+
+test('el crédito de la foto se puede pulsar con el dedo', async ({ page }) => {
+  await page.route(/wikimedia\.org/, route => route.fulfill({ contentType: 'image/png', body: PNG_1PX }));
+  await page.reload();
+  const caja = await page.locator('#sitio-casa-baina .credito').boundingBox();
+  expect(caja.height).toBeGreaterThanOrEqual(30);
+});
