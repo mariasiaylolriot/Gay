@@ -128,3 +128,48 @@ test('el crédito de la foto se puede pulsar con el dedo', async ({ page }) => {
   const caja = await page.locator('#sitio-casa-baina .credito').boundingBox();
   expect(caja.height).toBeGreaterThanOrEqual(30);
 });
+
+// Leaflet sale de node_modules, así también se comprueba su integrity.
+async function servirLeaflet(page) {
+  await page.route('https://unpkg.com/leaflet@1.9.4/**', route => route.fulfill({
+    path: RAIZ + 'node_modules/leaflet/' + new URL(route.request().url()).pathname.split('/').slice(2).join('/'),
+    headers: { 'access-control-allow-origin': '*' },
+  }));
+}
+
+test('el mapa enseña los sitios filtrados y lleva a la tarjeta', async ({ page }) => {
+  await servirLeaflet(page);
+  await entrar(page);
+  await page.locator('#sitio-la-espabila').getByRole('button', { name: 'Sellar' }).click();
+  await page.getByRole('button', { name: 'Mapa' }).click();
+  const pines = page.locator('#mapa .leaflet-marker-icon');
+  await expect(pines).toHaveCount(CATALOGO.filter(p => p.lat).length);
+  await expect(page.locator('#mapa .leaflet-marker-icon.sellado')).toHaveCount(1);
+  const punto = await pines.first().locator('i').boundingBox();
+  expect(Math.round(punto.width)).toBe(Math.round(punto.height)); // redondo, no aplastado
+  await expect(page.locator('#grid')).not.toBeVisible();
+  await expect(page.locator('#aviso')).toContainText('Modo local');
+
+  await page.getByRole('button', { name: /Filtros/ }).click();
+  await page.locator('[data-f="locality"] [data-v="Alboraya"]').click();
+  await expect(pines).toHaveCount(CATALOGO.filter(p => p.lat && p.locality === 'Alboraya').length);
+  await page.getByRole('button', { name: /Filtros/ }).click();
+
+  await page.getByLabel('Buscar sitio').fill('Panach');
+  await expect(pines).toHaveCount(1);
+  await pines.click();
+  await page.getByRole('button', { name: 'Ver tarjeta' }).click();
+  await expect(page.locator('#sitio-panach')).toBeInViewport();
+  await expect(page.locator('#mapa')).not.toBeVisible();
+});
+
+test('si el mapa no carga avisa, y se puede reintentar', async ({ page }) => {
+  await entrar(page);
+  await page.getByRole('button', { name: 'Mapa' }).click(); // la red está cortada en beforeEach
+  await expect(page.locator('#aviso')).toContainText('No se pudo cargar el mapa');
+  await expect(page.locator('#grid')).toBeVisible();
+  await servirLeaflet(page);
+  await page.getByRole('button', { name: 'Mapa' }).click();
+  await expect(page.locator('#mapa .leaflet-marker-icon').first()).toBeVisible();
+  await expect(page.locator('#aviso')).not.toBeVisible();
+});

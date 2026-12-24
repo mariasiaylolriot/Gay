@@ -70,6 +70,16 @@
   .colores{display:flex;gap:8px;margin-top:6px}
   .colores button{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid transparent}
   .colores button.activo{border-color:var(--tinta)}
+  [hidden]{display:none!important}
+  #mapa{margin-top:18px}
+  #mapa .lienzo{height:65vh;min-height:320px;border:1px solid #e3d3ae;border-radius:16px;overflow:hidden;isolation:isolate}
+  #mapa .pie{font-family:system-ui;font-size:.85rem;color:#6b5744;margin:8px 0 0;line-height:1.5}
+  .pin i{display:block;box-sizing:border-box;width:20px;height:20px;margin:4px;border-radius:50%;background:var(--papel);border:4px solid var(--vino2);box-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .pin.sellado i{background:var(--oro)}
+  .pie .pin{display:inline-block;vertical-align:middle}
+  #mapa h3{margin:0 0 4px;font-size:1.05rem}
+  #mapa .leaflet-popup-content p{margin:4px 0;font-family:system-ui}
+  #mapa .leaflet-popup-content button{margin-top:6px}
   #reco{margin-top:18px;background:var(--papel);border:1px solid #e3d3ae;border-radius:16px;padding:14px}
   #reco h2{margin:0 0 4px;font-size:1.15rem}
   #reco .sub{font-family:system-ui;font-size:.88rem;color:#6b5744;margin:0 0 10px}
@@ -95,6 +105,7 @@
     <input type="search" id="busca" placeholder="Buscar sitio, pueblo, barrio…" aria-label="Buscar sitio, pueblo o barrio">
     <button class="secundario" id="btnFiltros" aria-expanded="false">Filtros ▾</button>
     <button id="btnHoy">¿Dónde vamos hoy?</button>
+    <button class="secundario" id="btnMapa">Mapa</button>
     <button class="secundario" id="btnYo">Soy…</button>
   </div>
   <section id="filtros" aria-label="Filtros">
@@ -115,6 +126,7 @@
     <div class="chips" id="recoCocinas"></div>
     <div class="reco-lista" id="recoLista"></div>
   </section>
+  <section id="mapa" aria-label="Mapa de sitios" hidden><div class="lienzo"></div><p class="pie"></p></section>
   <div class="grid" id="grid"></div>
 </main>
 <footer>Hecho para la crew · los sellos se comparten con vuestro código de grupo</footer>
@@ -136,6 +148,7 @@
 const CFG = window.PASAPORTE_CONFIG || {};
 const ONLINE = Boolean(CFG.firebase?.apiKey);
 const FIREBASE_SDK = '13.5.0';
+const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
 const COLORES = ['#7a1f2b','#1f5c4d','#274b8f','#b26a00','#6b2d8f','#a63d63','#33691e','#455a64'];
 let catalogo = [], sellos = [], miembros = [];
 let yo = null; try{ yo = JSON.parse(localStorage.getItem('pasaporte-yo') || 'null'); }catch(e){}
@@ -301,6 +314,61 @@ function pintarReco(){
       <a class="boton secundario" href="#sitio-${esc(p.catalogKey)}">Ver tarjeta</a>
     </article>`).join('') || '<p style="font-family:system-ui">Con ese tipo de comida ya habéis ido todas a todo. Probad otra cocina.</p>';
 }
+// Mapa: Leaflet se descarga solo al abrirlo. Los sitios sin lat/lng en el
+// catálogo se nombran debajo en vez de desaparecer sin avisar.
+const FALLO_MAPA = 'No se pudo cargar el mapa. Revisa la conexión e inténtalo otra vez.';
+let mapa = null, pines = null, enMapa = '', cargaLeaflet = null;
+function cargarLeaflet(){
+  return cargaLeaflet ??= Promise.all([
+    ['link', {rel:'stylesheet', href:LEAFLET+'.css', integrity:'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='}],
+    ['script', {src:LEAFLET+'.js', integrity:'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='}],
+  ].map(([tipo, datos])=>new Promise((listo, fallo)=>{
+    const e = Object.assign(document.createElement(tipo), datos, {crossOrigin:'anonymous', onload:listo});
+    e.onerror = ()=>{ e.remove(); fallo(new Error('Leaflet')); };
+    document.head.append(e);
+  }))).catch(e=>{ cargaLeaflet = null; throw e; });
+}
+function viendoMapa(){ return !$('#mapa').hidden; }
+function verMapa(si){
+  $('#mapa').hidden = !si; $('#grid').hidden = $('#reco').hidden = si;
+  $('#btnMapa').textContent = si ? 'Lista' : 'Mapa';
+}
+function irATarjeta(key){
+  verMapa(false);
+  document.getElementById('sitio-'+key)?.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function globo(p){
+  const caja = document.createElement('div'), ss = sellosDe(p.catalogKey);
+  caja.innerHTML = `<h3>${esc(p.name)}</h3><p>${esc(cocinaDe(p))} · ${esc(precioTexto(p))}</p>
+    <p>${esc(p.address||p.zone||p.locality)}${p.ubicacionAprox?' (ubicación aproximada)':''}</p>
+    ${ss.length?`<p>Sellado por ${ss.map(s=>esc(s.member_name)).join(', ')}</p>`:''}<button type="button">Ver tarjeta</button>`;
+  caja.querySelector('button').onclick = ()=>irATarjeta(p.catalogKey);
+  return caja;
+}
+function pintarMapa(lista){
+  if(!mapa){
+    mapa = L.map($('#mapa .lienzo'));
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Direcciones: CartoCiudad © IGN'}).addTo(mapa);
+    pines = L.layerGroup().addTo(mapa);
+  }
+  mapa.invalidateSize();
+  const situados = lista.filter(p=>p.lat), faltan = lista.filter(p=>!p.lat);
+  pines.clearLayers();
+  for(const p of situados)
+    L.marker([p.lat, p.lng], {title:p.name, alt:p.name, icon:L.divIcon({className:'pin'+(sellosDe(p.catalogKey).length?' sellado':''), html:'<i></i>', iconSize:[28,28]})})
+      .bindPopup(()=>globo(p)).addTo(pines);
+  // Se reencuadra solo si cambian los sitios, no cuando llega un sello.
+  const ids = situados.map(p=>p.catalogKey).join();
+  if(ids !== enMapa || !mapa._loaded){
+    enMapa = ids;
+    // La Yesa está a 60 km: si se encuadrara con el resto, los demás pines quedarían amontonados.
+    const cerca = situados.filter(p=>p.locality!=='La Yesa');
+    if(situados.length) mapa.fitBounds((cerca.length?cerca:situados).map(p=>[p.lat, p.lng]), {padding:[30,30], maxZoom:16, animate:false});
+    else mapa.setView([39.44,-0.38], 11);
+  }
+  $('#mapa .pie').innerHTML = `<span class="pin"><i></i></span>Sin sellar <span class="pin sellado"><i></i></span>Sellado · ${situados.length} en el mapa`
+    + (faltan.length ? `<br>Sin ubicación: ${faltan.map(p=>esc(p.name)).join(', ')}` : '');
+}
 function pintar(){
   const sellados = new Set(sellos.map(s=>s.place_key));
   $('#cuenta').textContent = sellados.size + '/' + catalogo.length;
@@ -341,6 +409,7 @@ function pintar(){
       </div>
     </article>`;
   }).join('') || '<p style="font-family:system-ui">Ningún sitio con esos filtros.</p>';
+  if(viendoMapa()) pintarMapa(lista);
   document.querySelectorAll('[data-sellar]').forEach(b=>b.onclick=async()=>{
     if(!yo){ abrirYo(); return; }
     const p = catalogo.find(x=>x.catalogKey===b.dataset.sellar);
@@ -389,6 +458,17 @@ document.querySelectorAll('.chips').forEach(grupo=>{
     pintar();
   });
 });
+$('#btnMapa').onclick = async()=>{
+  if(viendoMapa()){ verMapa(false); return; }
+  const b = $('#btnMapa'); b.disabled = true;
+  try{
+    await cargarLeaflet();
+    if($('#aviso').textContent === FALLO_MAPA) aviso('');
+    verMapa(true); pintar();
+  }
+  catch(e){ verMapa(false); aviso(FALLO_MAPA); }
+  b.disabled = false;
+};
 $('#busca').oninput = e=>{ filtro.q=e.target.value; pintar(); };
 $('#btnHoy').onclick = ()=>{
   const sellados = new Set(sellos.map(s=>s.place_key));
@@ -397,7 +477,7 @@ $('#btnHoy').onclick = ()=>{
   filtro={sellado:'',locality:'',kind:'',q:'',cocina:''}; $('#busca').value='';
   document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach((c,i)=>marcarChip(c, i===0)));
   pintar();
-  document.getElementById('sitio-'+p.catalogKey)?.scrollIntoView({behavior:'smooth',block:'center'});
+  irATarjeta(p.catalogKey);
 };
 
 (async()=>{

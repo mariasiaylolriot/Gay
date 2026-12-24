@@ -7,8 +7,12 @@ Catarroja, Valencia, Alboraya y Massanassa. Cada amiga entra con su nombre, su c
 y el código secreto del grupo (sin cuentas ni contraseñas) y todas ven
 y ponen los mismos sellos.
 
-- `index.html` — toda la app, HTML/CSS/JS sin dependencias.
+- `index.html` — toda la app, HTML/CSS/JS sin dependencias, salvo Leaflet, que
+  se descarga de unpkg solo al abrir el mapa (fondo de OpenStreetMap).
 - `catalogo.json` — los sitios (nombre, tipo, pueblo, dirección, nota, precio, vegano asegurado o sin confirmar y enlace a la ficha de Google).
+  `lat` y `lng` ponen el sitio en el mapa; sin ellos sale nombrado debajo, y
+  `ubicacionAprox: true` avisa de que el punto no es exacto. Las coordenadas
+  salen de CartoCiudad (© Instituto Geográfico Nacional) y OpenStreetMap.
 - `config.js` — la configuración de Firestore (proyecto Etome, `etome-3b4b6`).
   La apiKey es pública a propósito y está limitada en Google Cloud a
   Firestore y a `mariasiaylolriot.github.io`/`localhost:8000`.

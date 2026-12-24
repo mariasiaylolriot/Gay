@@ -73,3 +73,17 @@ test('cada foto existe o es de Commons con autor y licencia', () => {
     }
   }
 });
+
+// Un lat/lng intercambiado o mal copiado pondría el pin en otro sitio.
+test('lat y lng van juntos y caen en su pueblo', () => {
+  const CAJAS = { // [latMin, latMax, lngMin, lngMax]
+    Catarroja: [39.38, 39.42, -0.43, -0.36], Massanassa: [39.40, 39.42, -0.41, -0.38],
+    Valencia: [39.42, 39.52, -0.43, -0.31], Alboraya: [39.48, 39.53, -0.37, -0.31],
+    'La Yesa': [39.87, 39.91, -0.98, -0.94],
+  };
+  for (const { catalogKey, locality, lat, lng } of catalogo) {
+    if (lat === undefined && lng === undefined) continue;
+    const [a, b, c, d] = CAJAS[locality];
+    assert.ok(lat >= a && lat <= b && lng >= c && lng <= d, `${catalogKey}: ${lat}, ${lng} no está en ${locality}`);
+  }
+});
