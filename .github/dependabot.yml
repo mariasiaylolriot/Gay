@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm # también es el valor para pnpm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      dependencias:
+        patterns: ["*"]
+    ignore:
+      # Su versión y su integrity también están en index.html: se cambia a mano.
+      - dependency-name: leaflet
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
