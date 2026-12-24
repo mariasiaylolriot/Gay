@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
       - name: Reglas de Firestore (emulador)
         run: pnpm run test:reglas
       - run: pnpm exec playwright install --with-deps chromium
