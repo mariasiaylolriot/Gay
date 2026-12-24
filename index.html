@@ -34,6 +34,7 @@
   header :focus-visible{outline-color:var(--oro)}
   body{margin:0;font-family:var(--texto);line-height:1.45;background:var(--crema);color:var(--tinta);accent-color:var(--vino2);caret-color:var(--vino2)}
   h1,h2,h3{font-family:var(--titular);font-weight:400;line-height:1.15;text-wrap:balance}
+  p,.meta{text-wrap:pretty}
 
   header{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--vino),var(--vino2));color:var(--crema);border-bottom:4px double var(--oro)}
   .portada{isolation:isolate;max-width:980px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center}
@@ -71,6 +72,7 @@
   .grupo h2{margin:0 0 6px;font:600 .88rem var(--texto);color:var(--tinta2)}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
   .chip{min-height:38px;padding:6px 14px;background:var(--papel);color:var(--tinta);border-color:var(--linea2);font-weight:400;font-size:.88rem}
+  @media (pointer:coarse){.chip{min-height:44px}}
   .chip:hover{background:var(--tinte);border-color:var(--vino2)}
   .chip.activo{background:var(--vino2);color:var(--crema);border-color:var(--vino2)}
 
@@ -106,7 +108,7 @@
   .con-foto~.sellos{top:4px}
   .con-foto~.sellos .sello,.sellos:has(:nth-child(3)) .sello{width:76px;height:76px;padding:6px;font-size:.74rem}
   .cuerpo{padding:14px 16px 10px;font-size:.92rem}
-  .cuerpo h2{margin:0;font-size:1.2rem}
+  .cuerpo h3{margin:0;font-size:1.2rem}
   .meta{font-size:.85rem;color:var(--tinta2);margin-top:3px}
   .nota{margin:10px 0}
   .dir{font-size:.88rem;color:var(--tinta2)}
@@ -118,7 +120,7 @@
   .sellado-por{font-size:.88rem;margin-top:10px}
   .faltan{font-size:.88rem;margin-top:4px;color:var(--tinta2)}
   .acciones{margin-top:auto;padding:4px 16px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
-  .acciones a,.reco-item a{display:inline-flex;align-items:center;min-height:44px;color:var(--vino2);font-size:.9rem;text-decoration:underline;text-decoration-color:var(--linea2);text-underline-offset:4px;white-space:nowrap}
+  .acciones a,.reco-item a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--vino2);font-size:.9rem;text-decoration:underline;text-decoration-color:var(--linea2);text-underline-offset:4px;white-space:nowrap}
   .acciones a:hover,.reco-item a:hover{color:var(--vino);text-decoration-color:currentColor}
 
   #mapa{margin-top:18px}
@@ -170,7 +172,7 @@
   <div class="crew" id="crew"></div>
 </div></header>
 <main>
-  <div class="aviso" id="aviso" hidden></div>
+  <div class="aviso" id="aviso" role="alert" hidden></div>
   <div class="fija">
   <div class="barra">
     <input type="search" id="busca" placeholder="Buscar sitio, pueblo, barrio…" aria-label="Buscar sitio, pueblo o barrio">
@@ -198,7 +200,7 @@
     <div class="reco-lista" id="recoLista"></div>
   </section>
   <section id="mapa" aria-label="Mapa de sitios" hidden><div class="lienzo"></div><p class="pie"></p></section>
-  <h2 class="titulo-lista" id="tituloLista">Todos los sitios</h2>
+  <h2 class="titulo-lista" id="tituloLista" aria-live="polite">Todos los sitios</h2>
   <div class="grid" id="grid"></div>
 </main>
 <footer>Hecho para la crew · los sellos se comparten con vuestro código de grupo</footer>
@@ -395,7 +397,7 @@ function pintarReco(){
       <div class="meta">${esc(cocinaDe(p))} · ${esc(p.locality)}${p.zone?' · '+esc(p.zone):''}</div>
       <p>${hanIdo?`Ya han ido ${hanIdo} de ${miembros.length}`:'Todavía no ha ido nadie'} · ${esc(precioTexto(p))}</p>
       <p>Faltan: ${faltan.map(m=>persona(m.name, m.color)).join(', ')}</p>
-      <a href="#sitio-${esc(p.catalogKey)}" data-ver="${esc(p.catalogKey)}">Ver tarjeta</a>
+      <a href="#sitio-${esc(p.catalogKey)}" data-ver="${esc(p.catalogKey)}" aria-label="Ver tarjeta de ${esc(p.name)}">Ver tarjeta</a>
     </article>`).join('') || '<p>Con ese tipo de comida ya habéis ido todas a todo. Probad otra cocina.</p>';
   caja.querySelectorAll('[data-ver]').forEach(a=>a.onclick=e=>{
     e.preventDefault();
@@ -491,7 +493,7 @@ function pintar(){
       <div class="foto${p.foto?' con-foto':''}"><span>${esc(iniciales(p.name))}</span>${fotoHtml(p)}</div>
       ${ss.length?`<div class="sellos" aria-hidden="true">${ss.slice(0,3).map(s=>`<div class="sello" style="color:${color(s.member_color)}"><small>Sellado</small>${esc(s.member_name)}</div>`).join('')}</div>`:'<div class="hueco"></div>'}
       <div class="cuerpo">
-        <h2>${esc(p.name)}</h2>
+        <h3>${esc(p.name)}</h3>
         <div class="meta">${esc(p.kind)} · ${esc(cocinaDe(p))} · ${esc(p.locality)}${p.zone?' · '+esc(p.zone):''}</div>
         <p class="nota">${esc(p.notes||'')}</p>
         <div class="dir">${esc(p.address||'')}</div>
@@ -501,9 +503,9 @@ function pintar(){
         ${miembros.length && !faltanEn(p).length?'<div class="faltan">Habéis ido todas ✓</div>':''}
       </div>
       <div class="acciones">
-        <button data-sellar="${esc(p.catalogKey)}">${mio?'Quitar mi sello':'Sellar'}</button>
-        <a href="${esc(googleUrl(p))}" target="_blank" rel="noopener">Ficha Google</a>
-        ${p.sourceUrl?`<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">Fuente</a>`:''}
+        <button data-sellar="${esc(p.catalogKey)}" aria-label="${mio?'Quitar mi sello de':'Sellar'} ${esc(p.name)}">${mio?'Quitar mi sello':'Sellar'}</button>
+        <a href="${esc(googleUrl(p))}" aria-label="Ficha Google de ${esc(p.name)}" target="_blank" rel="noopener">Ficha Google</a>
+        ${p.sourceUrl?`<a href="${esc(p.sourceUrl)}" aria-label="Fuente de ${esc(p.name)}" target="_blank" rel="noopener">Fuente</a>`:''}
       </div>
     </article>`;
   }).join('') || '<p>Ningún sitio con esos filtros.<br><button type="button" class="secundario" id="btnLimpiar">Quitar filtros</button></p>';
