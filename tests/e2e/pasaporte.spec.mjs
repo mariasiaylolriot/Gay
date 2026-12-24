@@ -185,3 +185,33 @@ test('los botones de la tarjeta no se parten en dos líneas', async ({ page }) =
     expect(mal, `a ${width}px`).toBe(0);
   }
 });
+
+test('«Ver tarjeta» funciona aunque un filtro oculte ese sitio', async ({ page }) => {
+  await entrar(page);
+  const enlace = page.locator('.reco-item a').first();
+  const clave = await enlace.getAttribute('data-ver');
+  const { locality } = CATALOGO.find(p => p.catalogKey === clave);
+  await page.getByRole('button', { name: 'Filtros' }).click();
+  await page.locator(`[data-f="locality"] [data-v="${locality === 'Alboraya' ? 'Valencia' : 'Alboraya'}"]`).click();
+  await expect(page.locator('#btnFiltros')).toHaveText('Filtros (1)');
+  await expect(page.locator('#sitio-' + clave)).toHaveCount(0);
+  await enlace.click();
+  await expect(page.locator('#sitio-' + clave)).toBeInViewport();
+  await expect(page.locator('#btnFiltros')).toHaveText('Filtros');
+});
+
+test('sin resultados se pueden quitar los filtros', async ({ page }) => {
+  await entrar(page);
+  await page.locator('#busca').fill('zzz-no-existe');
+  await page.getByRole('button', { name: 'Quitar filtros' }).click();
+  await expect(page.locator('.card')).toHaveCount(TOTAL);
+  await expect(page.locator('#busca')).toBeFocused();
+});
+
+test('al sellar, el foco sigue en el botón', async ({ page }) => {
+  await entrar(page);
+  const boton = page.locator('#sitio-la-espabila [data-sellar]');
+  await boton.press('Enter');
+  await expect(boton).toHaveText('Quitar mi sello');
+  await expect(boton).toBeFocused();
+});
