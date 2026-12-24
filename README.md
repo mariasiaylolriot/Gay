@@ -37,7 +37,7 @@ Cada push y cada pull request los pasa solos (pestaña Actions de GitHub):
 - `pnpm test` revisa `catalogo.json`: JSON válido, claves únicas y tipo y
   pueblo con su filtro en la página.
 - `pnpm run test:reglas` prueba `firestore.rules` en el emulador de Firebase
-  (necesita Java): leer por hash, no listar, no borrar, no quitar miembros…
+  (necesita Java 25 o posterior): leer por hash, no listar, no borrar, no quitar miembros…
   Nunca toca la base real.
 - `pnpm run test:e2e` abre la página con Playwright en modo local (no toca
   los sellos compartidos) y prueba entrar, sellar, quitar el sello y filtrar.
