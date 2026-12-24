@@ -173,3 +173,15 @@ test('si el mapa no carga avisa, y se puede reintentar', async ({ page }) => {
   await expect(page.locator('#mapa .leaflet-marker-icon').first()).toBeVisible();
   await expect(page.locator('#aviso')).not.toBeVisible();
 });
+
+test('los botones de la tarjeta no se parten en dos líneas', async ({ page }) => {
+  await entrar(page);
+  await page.locator('#sitio-la-espabila').getByRole('button', { name: 'Sellar' }).click(); // "Quitar mi sello", el texto más largo
+  await expect(page.locator('#sitio-la-espabila').getByRole('button', { name: 'Quitar mi sello' })).toBeVisible();
+  for (const width of [1280, 1000, 390, 320]) {
+    await page.setViewportSize({ width, height: 850 });
+    const mal = await page.locator('.acciones').evaluateAll(filas => filas.filter(f =>
+      f.scrollWidth > f.clientWidth || [...f.children].some(b => b.getBoundingClientRect().height > 50)).length);
+    expect(mal, `a ${width}px`).toBe(0);
+  }
+});
