@@ -3,7 +3,7 @@
 **Web:** https://mariasiaylolriot.github.io/Gay/
 
 Pasaporte visual de la crew: 135 bares, restaurantes y orxateries de
-Catarroja, Valencia, Alboraya y Massanassa. Cada amiga entra con su nombre, su color
+Catarroja, Valencia, Alboraya, Massanassa y La Yesa. Cada amiga entra con su nombre, su color
 y el código secreto del grupo (sin cuentas ni contraseñas) y todas ven
 y ponen los mismos sellos.
 
@@ -20,27 +20,33 @@ y ponen los mismos sellos.
 - `img/roseta.svg` — el dibujo de fondo de la cabecera y las tarjetas. El color de
   cada tarjeta depende del tipo de cocina (`TONOS` en `index.html`).
 - `firestore.rules` — quién puede leer y escribir los sellos.
+- `img/` — el icono, la imagen al compartir el enlace y las fotos propias
+  (cómo añadir una: `img/LEEME.md`).
+- `tools/` — scripts para buscar fotos en Wikimedia Commons y rehacer el icono y
+  la imagen de compartir. La web no los usa.
 
 ## Editar entre todas
-1. Una de vosotras crea el repo en GitHub y sube esta carpeta.
-2. En el repo: Settings → Collaborators → Add people, y añade a las
-   demás por su usuario de GitHub. Desde entonces cualquiera puede
-   editar el código y subir cambios sin pasar por nadie.
-3. Para que la web se actualice sola con cada cambio: Settings →
-   Pages → Deploy from a branch → `main` / `(root)`. GitHub Pages
-   publica el enlace y cada push lo actualiza en un minuto.
-4. Para probar en local: `python3 -m http.server` en esta carpeta y
-   abrir http://localhost:8000
+1. Para sumar a alguien, quien administra el repo entra en Settings →
+   Collaborators → Add people y pone su usuario de GitHub.
+2. Haz los cambios en una rama y abre una pull request: las pruebas corren
+   solas y avisan si algo se rompe.
+3. Al fusionarla en `main`, GitHub Pages publica la web en un minuto o dos.
+4. Para probar en local: `python -m http.server 8000` en esta carpeta y
+   abrir http://localhost:8000. Ojo: usa los sellos de verdad.
+
+Dependabot abre una pull request a primeros de mes si hay versiones nuevas de las
+librerías de pruebas o de las acciones de GitHub. Leaflet se cambia a mano: su versión está en `index.html`
+y en `package.json`.
 
 ## Tests
 Cada push y cada pull request los pasa solos (pestaña Actions de GitHub):
-- `pnpm test` revisa `catalogo.json`: JSON válido, claves únicas y tipo y
-  pueblo con su filtro en la página.
+- `pnpm test` revisa `catalogo.json`: JSON válido, claves únicas, tipo y
+  pueblo con su filtro en la página y coordenadas dentro de cada pueblo.
 - `pnpm run test:reglas` prueba `firestore.rules` en el emulador de Firebase
   (necesita Java 25 o posterior): leer por hash, no listar, no borrar, no quitar miembros…
   Nunca toca la base real.
 - `pnpm run test:e2e` abre la página con Playwright en modo local (no toca
-  los sellos compartidos) y prueba entrar, sellar, quitar el sello y filtrar.
+  los sellos compartidos) y prueba entrar, sellar, quitar el sello, filtrar y el mapa.
 
 En local, una vez: instalar pnpm (`npm install -g pnpm`), luego `pnpm install`
 y `pnpm exec playwright install chromium`. pnpm no ejecuta scripts de
