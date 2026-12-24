@@ -215,3 +215,12 @@ test('al sellar, el foco sigue en el botón', async ({ page }) => {
   await expect(boton).toHaveText('Quitar mi sello');
   await expect(boton).toBeFocused();
 });
+
+// Con lector de pantalla se oyen sueltos: 135 "Sellar" iguales no dirían de qué sitio son.
+test('cada botón y enlace de tarjeta dice de qué sitio es', async ({ page }) => {
+  await entrar(page);
+  const nombres = await page.locator('.acciones > *, .reco-item a').evaluateAll(es => es.map(e => e.getAttribute('aria-label')));
+  expect(nombres).toContain('Sellar La Espabilà');
+  expect(nombres).toContain('Ficha Google de La Espabilà');
+  expect(new Set(nombres).size).toBe(nombres.length);
+});
