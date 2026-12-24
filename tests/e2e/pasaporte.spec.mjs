@@ -12,7 +12,7 @@ const SITIO = 'http://pasaporte.test/';
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
-    if (url.origin + '/' !== SITIO) return route.abort(); // nada de red real (Telegraph incluido)
+    if (url.origin + '/' !== SITIO) return route.abort(); // nada de red real
     if (url.pathname === '/config.js') return route.fulfill({ contentType: 'text/javascript', body: 'window.PASAPORTE_CONFIG={};' });
     const archivo = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     return route.fulfill({ path: RAIZ + archivo });
