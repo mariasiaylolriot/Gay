@@ -16,6 +16,9 @@ y ponen los mismos sellos.
 - `config.js` — la configuración de Firestore (proyecto Etome, `etome-3b4b6`).
   La apiKey es pública a propósito y está limitada en Google Cloud a
   Firestore y a `mariasiaylolriot.github.io`/`localhost:8000`.
+- `fonts/` — Young Serif, la letra de los títulos (licencia libre OFL, incluida).
+- `img/roseta.svg` — el dibujo de fondo de la cabecera y las tarjetas. El color de
+  cada tarjeta depende del tipo de cocina (`TONOS` en `index.html`).
 - `firestore.rules` — quién puede leer y escribir los sellos.
 
 ## Editar entre todas
